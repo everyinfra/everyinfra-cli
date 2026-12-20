@@ -43,7 +43,9 @@ everyinfra amazon search "standing desk" --jsonl
 
 # Social, B2B & community intelligence
 everyinfra x search "claude code" --jsonl
-everyinfra reddit painpoint "crm software" --jsonl
+everyinfra reddit search "claude code" --fields title,score,url --jsonl
+everyinfra reddit subreddit_posts LocalLLaMA --jsonl
+everyinfra reddit profile spez --compact
 everyinfra tiktok search "skincare routine" --jsonl
 
 # 17 web search & extraction tools (web, read, news, scholar, forum, shopping, places, deep, crosscheck)

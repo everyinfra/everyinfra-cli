@@ -21,7 +21,7 @@ import {
   resolvePlatform,
 } from "./shortcuts.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 const RESERVED_FLAGS = new Set([
   "jsonl",
@@ -233,7 +233,8 @@ SHORTCUT EXAMPLES
   everyinfra 1688 search "蓝牙耳机" --jsonl
   everyinfra x search "claude code" --jsonl
   everyinfra tiktok search "standing desk" --jsonl
-  everyinfra reddit painpoint "crm software" --jsonl
+  everyinfra reddit search "claude code" --fields title,score,url --jsonl
+  everyinfra reddit subreddit_posts LocalLLaMA --jsonl
   everyinfra bilibili subtitles "https://www.bilibili.com/video/BV1..."
   everyinfra search "AI agent frameworks 2026" --tool web --jsonl
 

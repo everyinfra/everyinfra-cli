@@ -22,6 +22,14 @@ test("platform & action alias resolution matches live catalog", () => {
   assert.equal(inferPositionalParamName("youtube", "transcript"), "url");
   assert.equal(inferPositionalParamName("pinduoduo", "reviews"), "product_id");
   assert.equal(inferPositionalParamName("twitter", "profile"), "username");
+  assert.equal(inferPositionalParamName("reddit", "profile"), "username");
+  assert.equal(inferPositionalParamName("reddit", "user_posts"), "username");
+  assert.equal(inferPositionalParamName("reddit", "user_comments"), "username");
+  assert.equal(inferPositionalParamName("instagram", "profile"), "username");
+  assert.equal(inferPositionalParamName("douyin", "profile"), "user_id");
+  assert.equal(inferPositionalParamName("bilibili", "profile"), "user_id");
+  assert.equal(inferPositionalParamName("trustpilot", "reviews"), "company");
+  assert.equal(inferPositionalParamName("unknown_platform", "profile"), null);
 });
 
 test("parseArgv supports --jsonl, --fields, --param, and dynamic flags", () => {

@@ -71,7 +71,8 @@ everyinfra amazon search "standing desk" --jsonl
 
 # 社媒舆情与痛点挖掘（X / TikTok / Reddit / 抖音）
 everyinfra x search "claude code" --jsonl
-everyinfra reddit painpoint "crm software" --jsonl
+everyinfra reddit search "claude code" --fields title,score,url --jsonl
+everyinfra reddit subreddit_posts LocalLLaMA --jsonl
 everyinfra douyin search "露营装备" --jsonl
 
 # 17 种全网搜索与正文读取工具
