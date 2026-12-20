@@ -30,7 +30,6 @@
   },
   "files": [
     "dist/",
-    "SKILL.md",
     "skills/",
     "README.md",
     "README.zh-CN.md",

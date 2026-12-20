@@ -285,8 +285,8 @@ function emitMissingKeyError(): never {
 function getBundledSkillPath(): string {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [
-    path.resolve(here, "../SKILL.md"),
     path.resolve(here, "../skills/everyinfra-cli/SKILL.md"),
+    path.resolve(here, "../SKILL.md"),
   ];
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;

@@ -88,7 +88,7 @@ everyinfra call trustpilot reviews --param company=notion.so --jsonl
 
 ## 一行装进 Claude Code / Cursor / Codex / OpenClaw
 
-仓库内置标准 [`SKILL.md`](./SKILL.md)，让你的编程 Agent 自动学会在终端用一行命令拉实时数据：
+仓库内置 6 套标准 [`skills/`](./skills/everyinfra-cli/SKILL.md)（`everyinfra-cli` / `xiaohongshu-data` / `youtube-transcript` / `douyin-tiktok-data` / `ecommerce-data-cli` / `reddit-x-research`），让你的编程 Agent 自动学会在终端用一行命令拉实时数据：
 
 ```bash
 npx skills add everyinfra/everyinfra-cli

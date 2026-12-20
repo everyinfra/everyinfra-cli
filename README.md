@@ -92,7 +92,7 @@ everyinfra call trustpilot reviews --param company=notion.so --jsonl
 
 ## Install as an AI Agent Skill (Claude Code / Cursor / Codex / OpenClaw)
 
-Ship [`SKILL.md`](./SKILL.md) straight into your coding agent so it automatically reaches for `everyinfra` whenever you ask for live social, e-commerce, transcript, or web research data:
+Ship [`skills/`](./skills/everyinfra-cli/SKILL.md) (6 focused skills: `everyinfra-cli`, `xiaohongshu-data`, `youtube-transcript`, `douyin-tiktok-data`, `ecommerce-data-cli`, `reddit-x-research`) straight into your coding agent so it automatically reaches for `everyinfra` whenever you ask for live social, e-commerce, transcript, or web research data:
 
 ```bash
 npx skills add everyinfra/everyinfra-cli
