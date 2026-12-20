@@ -1,0 +1,76 @@
+{
+  "name": "@everyinfra/cli",
+  "version": "0.1.0",
+  "description": "Cloud-native CLI for 126+ platforms (954 structured data APIs), 9 per-platform video transcripts & 17 web search tools — zero local Chrome, zero personal cookies, zero account bans. Built for AI agents (Claude Code, Cursor, Codex, OpenClaw) and pipelines.",
+  "type": "module",
+  "license": "MIT",
+  "author": "EveryInfra <hello@everyinfra.com>",
+  "homepage": "https://everyinfra.com/en/docs?ref=d1-cli-b1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/everyinfra/everyinfra-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/everyinfra/everyinfra-cli/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "everyinfra": "dist/cli.js",
+    "ei": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "SKILL.md",
+    "skills/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "everyinfra",
+    "cli",
+    "ai-agent",
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "codex",
+    "openclaw",
+    "mcp",
+    "web-data",
+    "scraper-api",
+    "xiaohongshu",
+    "rednote",
+    "douyin",
+    "pinduoduo",
+    "1688",
+    "tiktok",
+    "youtube-transcript",
+    "reddit",
+    "amazon",
+    "jsonl",
+    "agent-skill"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('fs'); fs.chmodSync('dist/cli.js', 0o755);\"",
+    "test": "npm run build && node --test tests/cli.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

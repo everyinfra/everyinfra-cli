@@ -1,0 +1,126 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  EveryInfraClient,
+  formatSuccessOutput,
+  inferPositionalParamName,
+  resolveAction,
+  resolvePlatform,
+} from "../dist/index.js";
+import { parseArgv, runCli } from "../dist/cli.js";
+
+test("platform & action alias resolution matches live catalog", () => {
+  assert.equal(resolvePlatform("xhs"), "xiaohongshu");
+  assert.equal(resolvePlatform("yt"), "youtube");
+  assert.equal(resolvePlatform("pdd"), "pinduoduo");
+  assert.equal(resolvePlatform("1688"), "alibaba1688");
+  assert.equal(resolvePlatform("x"), "twitter");
+  assert.equal(resolveAction("twitter", "transcript"), "video_transcript");
+  assert.equal(resolveAction("bilibili", "transcript"), "subtitles");
+  assert.equal(resolveAction("pinduoduo", "subsidy"), "subsidy_products");
+  assert.equal(inferPositionalParamName("xiaohongshu", "search"), "keyword");
+  assert.equal(inferPositionalParamName("youtube", "transcript"), "url");
+  assert.equal(inferPositionalParamName("pinduoduo", "reviews"), "product_id");
+  assert.equal(inferPositionalParamName("twitter", "profile"), "username");
+});
+
+test("parseArgv supports --jsonl, --fields, --param, and dynamic flags", () => {
+  const parsed = parseArgv([
+    "xhs",
+    "search",
+    "AI Agent",
+    "--fields",
+    "title,likes,url",
+    "--jsonl",
+    "-p",
+    "limit=5",
+    "--sort",
+    "latest",
+  ]);
+  assert.deepEqual(parsed.positionals, ["xhs", "search", "AI Agent"]);
+  assert.equal(parsed.jsonl, true);
+  assert.deepEqual(parsed.fields, ["title", "likes", "url"]);
+  assert.equal(parsed.params.limit, 5);
+  assert.equal(parsed.params.sort, "latest");
+});
+
+test("formatSuccessOutput projects fields and emits valid JSONL", () => {
+  const payload = {
+    data: {
+      items: [
+        { title: "Note A", likes: 120, url: "https://example.com/1", extra: "drop" },
+        { title: "Note B", likes: 85, url: "https://example.com/2", extra: "drop" },
+      ],
+    },
+  };
+  const jsonl = formatSuccessOutput(
+    { platform: "xiaohongshu", action: "search" },
+    payload,
+    { jsonl: true, fields: ["title", "likes"] }
+  );
+  const lines = jsonl.split("\n").map((l) => JSON.parse(l));
+  assert.equal(lines.length, 2);
+  assert.deepEqual(lines[0], { title: "Note A", likes: 120 });
+  assert.deepEqual(lines[1], { title: "Note B", likes: 85 });
+
+  const std = JSON.parse(
+    formatSuccessOutput({ platform: "xiaohongshu", action: "search" }, payload, { fields: ["title"] })
+  );
+  assert.equal(std.ok, true);
+  assert.deepEqual(std.data, [{ title: "Note A" }, { title: "Note B" }]);
+});
+
+test("EveryInfraClient retries 503 with Idempotency-Key and polls 202 async jobs", async () => {
+  let calls = 0;
+  const seenKeys = new Set();
+  const mockFetch = async (url, init) => {
+    calls++;
+    const u = String(url);
+    if (u.endsWith("/api/v1/social/tiktok/search")) {
+      seenKeys.add(init.headers["Idempotency-Key"]);
+      if (calls === 1) {
+        return new Response(JSON.stringify({ detail: "transient" }), { status: 503 });
+      }
+      return new Response(JSON.stringify({ job_id: "job_42", status: "queued" }), { status: 202 });
+    }
+    if (u.endsWith("/api/v1/social/jobs/job_42")) {
+      return new Response(
+        JSON.stringify({ status: "completed", data: [{ title: "Clip 1", url: "https://tiktok.com/1" }] }),
+        { status: 200 }
+      );
+    }
+    return new Response("not found", { status: 404 });
+  };
+
+  const client = new EveryInfraClient({
+    apiKey: "ei_test_key",
+    pollIntervalMs: 5,
+    fetchImpl: mockFetch,
+  });
+  const res = await client.callPlatform("tiktok", "search", { keyword: "ai" });
+  assert.equal(res.status, "completed");
+  assert.equal(seenKeys.size, 1);
+  assert.equal(calls, 3);
+});
+
+test("runCli executes platform shortcut with injected stdout and mock fetch", async () => {
+  const chunks = [];
+  const mockFetch = async (url, init) => {
+    if (String(url).endsWith("/api/v1/social/xiaohongshu/search")) {
+      const body = JSON.parse(init.body);
+      assert.equal(body.keyword, "AI Agent");
+      return new Response(
+        JSON.stringify({ data: { items: [{ title: "XHS Demo", likes: 99, url: "https://xhs.test/1" }] } }),
+        { status: 200 }
+      );
+    }
+    return new Response("{}", { status: 404 });
+  };
+  const code = await runCli(
+    ["xhs", "search", "AI Agent", "--fields", "title,likes", "--jsonl", "--api-key", "ei_test"],
+    { fetchImpl: mockFetch, stdout: (s) => chunks.push(s) }
+  );
+  assert.equal(code, 0);
+  const out = JSON.parse(chunks.join("").trim());
+  assert.deepEqual(out, { title: "XHS Demo", likes: 99 });
+});
