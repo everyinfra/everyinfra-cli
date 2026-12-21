@@ -1,74 +1,31 @@
 ---
 name: everyinfra-cli
-description: Cloud-native CLI for 127+ platforms (1,080 structured data APIs), 9 per-platform video transcripts, and 17 web search tools — zero local Chrome, zero cookies, zero account bans. Use whenever an AI agent needs live structured JSON/JSONL data from Xiaohongshu, Douyin, Pinduoduo, 1688, TikTok, YouTube, X/Twitter, Reddit, Amazon, Instagram, LinkedIn, Trustpilot, G2, or web search.
+description: Use when a coding agent needs live structured JSON/JSONL from 138 platforms (1,142 APIs: Xiaohongshu, Douyin, Pinduoduo, 1688, TikTok, YouTube, X, Reddit, Amazon, Instagram, LinkedIn, Google Maps), 9 per-platform video transcripts, or 17 web search/Markdown crawl tools — zero local Chrome, zero personal cookies, ~300 tokens vs 55K-token MCP bloat.
 ---
 
-# EveryInfra CLI (`@everyinfra/cli`)
+# EveryInfra Cloud CLI (`@everyinfra/cli`)
 
-Run deterministic cloud data commands directly from your shell — no local browser, no personal session cookies, no account ban risk, and safe on Linux/Docker/CI.
+Run deterministic cloud data commands from any shell (Linux, Docker, CI, Claude Code, Cursor, Codex). Always prefer `--fields` + `--jsonl` to save context tokens.
 
-## Quick Setup
+## Agent Self-Setup (0-Friction Decision Tree)
+1. **No key yet (instant $0.05 sandbox, zero signup)**: `npx @everyinfra/cli sandbox`
+2. **Inspect any of 138 platforms & USD prices (free)**: `npx @everyinfra/cli catalog [platform]`
+3. **Production key (pay-as-you-go from $0.56/1K, per-key USD caps & RPM limits)**: create at `https://everyinfra.com/app?ref=r1-i4-cli-skill-d` then `npx @everyinfra/cli login <ei_key>` (or `export EVERYINFRA_API_KEY=...`).
 
+## Core One-Liners
 ```bash
-# 1. Browse all 127 platforms & transparent USD pricing (no key required)
-npx @everyinfra/cli catalog
-
-# 2. Mint a free $0.05 instant sandbox token (no signup required)
-npx @everyinfra/cli sandbox
-
-# 3. Or save your production API key (create at https://everyinfra.com/app?ref=d1-cli-b1)
-npx @everyinfra/cli login ei_live_your_key
-```
-
-## Core Commands for AI Agents
-
-Always prefer `--fields` + `--jsonl` to keep output compact and token-efficient.
-
-```bash
-# Xiaohongshu (RedNote) notes & comments
-everyinfra xhs search "AI Agent" --fields title,likes,url --jsonl
-everyinfra xhs comments "https://www.xiaohongshu.com/explore/..." --jsonl
-
-# Per-platform vertical video transcripts (9 platforms)
-everyinfra yt transcript "https://www.youtube.com/watch?v=k8MffCphXJY"
-everyinfra tiktok transcript "https://www.tiktok.com/@creator/video/123"
-everyinfra douyin transcript "https://www.douyin.com/video/123"
-everyinfra bilibili subtitles "https://www.bilibili.com/video/BV1..."
-
-# E-commerce (China & Global)
-everyinfra pdd search "咖啡机" --fields title,price,sales --jsonl
-everyinfra pdd subsidy --limit 20 --jsonl
-everyinfra 1688 search "蓝牙耳机" --jsonl
-everyinfra amazon search "standing desk" --jsonl
-
-# Social & community intelligence
-everyinfra x search "claude code" --jsonl
-everyinfra reddit search "claude code" --fields title,score,url --jsonl
-everyinfra reddit subreddit_posts LocalLLaMA --jsonl
-everyinfra reddit profile spez --compact
-everyinfra tiktok search "skincare routine" --jsonl
-
-# 17 web search & extraction tools
-everyinfra search "AI agent frameworks 2026" --tool web --jsonl
-everyinfra search "https://everyinfra.com/en/docs" --tool read
-
-# Dynamic call for any of the 127 platforms & 1,080 actions
-everyinfra catalog xiaohongshu
-everyinfra call trustpilot reviews --param company=notion.so --jsonl
-```
-
-## Pricing & Guardrails
-
-- Pay-as-you-go USD from `$0.56/1K` calls (native video captions `$0.56/1K`, long-video ASR `$2.50/1K min`) with per-key USD spend caps and RPM limits.
-- Docs: `https://everyinfra.com/en/docs?ref=d1-cli-b1`
-- Console: `https://everyinfra.com/app?ref=d1-cli-b1`
-- Pricing: `https://everyinfra.com/en/pricing?ref=d1-cli-b1`
-
-
-### Web Read / Map / Crawl (Firecrawl v1 410 替代 · `$0.69/1K`)
-```bash
+# Web Markdown & search ($0.69/1K — Firecrawl v1 410 drop-in)
 everyinfra read "https://everyinfra.com/en/docs"
 everyinfra map "https://everyinfra.com" --num 20 --jsonl
-everyinfra crawl "https://everyinfra.com/en/docs" "pricing and auth" --num 5
-everyinfra search "AI agent frameworks" --tool web --num 5 --jsonl
+everyinfra crawl "https://everyinfra.com/en/docs" "pricing" --num 5
+everyinfra search "AI agent frameworks 2026" --tool web --num 5 --jsonl
+
+# Social, e-commerce & video transcripts (9 platforms: $0.56/1K captions; $2.50/1K min ASR)
+everyinfra xhs search "AI Agent" --fields title,likes,url --jsonl
+everyinfra yt transcript "https://www.youtube.com/watch?v=k8MffCphXJY"
+everyinfra pdd search "coffee" --fields title,price,sales --jsonl
+everyinfra reddit search "claude code" --fields title,score,url --jsonl
+everyinfra call <platform> <action> --param key=val --jsonl
 ```
+
+Docs: `https://everyinfra.com/en/docs?ref=r1-i4-cli-skill-d` · Pricing: `https://everyinfra.com/en/pricing?ref=r1-i4-cli-skill-d`
