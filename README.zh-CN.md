@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">
+    <img alt="EveryInfra CLI — 127+ 平台云端结构化数据命令行工具" src="./assets/d1-everyinfra-cli-banner-1280x640-light.png" width="100%">
+  </picture>
+</p>
+
 # EveryInfra CLI（`@everyinfra/cli`）
 
 > **不想在服务器挂本地 Chrome，也不想冒着封个人主号的风险倒腾浏览器 Cookie？**

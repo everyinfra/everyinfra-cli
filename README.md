@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">
+    <img alt="EveryInfra CLI — Cloud-native structured data for 127+ platforms" src="./assets/d1-everyinfra-cli-banner-1280x640-light.png" width="100%">
+  </picture>
+</p>
+
 # EveryInfra CLI (`@everyinfra/cli`)
 
 > **One cloud CLI for 127+ platforms (1,080 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
