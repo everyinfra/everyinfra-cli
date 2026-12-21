@@ -2,13 +2,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">
-    <img alt="EveryInfra CLI — Cloud-native structured data for 127+ platforms" src="./assets/d1-everyinfra-cli-banner-1280x640-light.png" width="100%">
+    <img alt="EveryInfra CLI — Cloud-native structured data for 138+ platforms" src="./assets/d1-everyinfra-cli-banner-1280x640-light.png" width="100%">
   </picture>
 </p>
 
 # EveryInfra CLI (`@everyinfra/cli`)
 
-> **One cloud CLI for 127+ platforms (1,080 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
+> **One cloud CLI for 138+ platforms (1,142 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
 > **Zero local Chrome. Zero personal cookies. Zero account bans. Runs anywhere — Linux, Docker, CI, Claude Code, Cursor, Codex, and OpenClaw.**
 
 [![npm version](https://img.shields.io/npm/v/@everyinfra/cli?style=flat-square)](https://www.npmjs.com/package/@everyinfra/cli)
@@ -31,7 +31,7 @@ Local browser CLIs are great on a laptop, until you deploy to a headless Linux s
 | **Local Chrome / Extension** | Required (desktop session) | **None** — zero runtime dependencies, <40ms cold start |
 | **Personal Account Cookies** | Reuses your logged-in accounts | **None** — never touches your personal logins or cookies |
 | **Headless Linux / Docker / CI** | Fragile / heavy RAM | **Native** — works in any container, cron job, or GitHub Action |
-| **Platform Coverage** | Breaks when DOM selectors change | **127+ platforms / 1,080 structured APIs** maintained in the cloud |
+| **Platform Coverage** | Breaks when DOM selectors change | **138+ platforms / 1,142 structured APIs** maintained in the cloud |
 | **Agent Ergonomics** | Varies by adapter | **Deterministic JSON / `--jsonl` / `--fields`** + built-in `SKILL.md` |
 | **Pricing & Spend Control** | Free locally, high maintenance | **Pay-as-you-go USD from `$0.56/1K`** + per-key USD caps & RPM limits |
 
@@ -94,7 +94,7 @@ everyinfra map "https://everyinfra.com" --num 20 --jsonl
 everyinfra crawl "https://everyinfra.com/en/docs" "pricing and auth guides" --num 5
 everyinfra search "AI agent frameworks 2026" --tool web --num 5 --jsonl
 
-# Dynamic call for ANY of the 127 platforms & 1,080 capabilities
+# Dynamic call for ANY of the 138 platforms & 1,142 capabilities
 everyinfra catalog xiaohongshu
 everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ```
@@ -138,7 +138,7 @@ everyinfra skill print
 ## Links
 
 - **Get an API Key**: [https://everyinfra.com/app?ref=d1-cli-b1](https://everyinfra.com/app?ref=d1-cli-b1)
-- **Full API Documentation (127 Platforms / 1,080 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
+- **Full API Documentation (138 Platforms / 1,142 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
 - **Transparent USD Pricing**: [https://everyinfra.com/en/pricing?ref=d1-cli-b1](https://everyinfra.com/en/pricing?ref=d1-cli-b1)
 - **Remote MCP Server**: [https://everyinfra.com/en/mcp-server?ref=d1-cli-b1](https://everyinfra.com/en/mcp-server?ref=d1-cli-b1)
 - **Official Chrome Extension (`EveryInfra: Page Data to JSON & MCP`)**: [Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk)
