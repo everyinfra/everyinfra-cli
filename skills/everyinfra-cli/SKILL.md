@@ -1,6 +1,6 @@
 ---
 name: everyinfra-cli
-description: Cloud-native CLI for 126+ platforms (954 structured data APIs), 9 per-platform video transcripts, and 17 web search tools — zero local Chrome, zero cookies, zero account bans. Use whenever an AI agent needs live structured JSON/JSONL data from Xiaohongshu, Douyin, Pinduoduo, 1688, TikTok, YouTube, X/Twitter, Reddit, Amazon, Instagram, LinkedIn, Trustpilot, G2, or web search.
+description: Cloud-native CLI for 127+ platforms (1,080 structured data APIs), 9 per-platform video transcripts, and 17 web search tools — zero local Chrome, zero cookies, zero account bans. Use whenever an AI agent needs live structured JSON/JSONL data from Xiaohongshu, Douyin, Pinduoduo, 1688, TikTok, YouTube, X/Twitter, Reddit, Amazon, Instagram, LinkedIn, Trustpilot, G2, or web search.
 ---
 
 # EveryInfra CLI (`@everyinfra/cli`)
@@ -10,7 +10,7 @@ Run deterministic cloud data commands directly from your shell — no local brow
 ## Quick Setup
 
 ```bash
-# 1. Browse all 126 platforms & transparent USD pricing (no key required)
+# 1. Browse all 127 platforms & transparent USD pricing (no key required)
 npx @everyinfra/cli catalog
 
 # 2. Mint a free $0.05 instant sandbox token (no signup required)
@@ -52,7 +52,7 @@ everyinfra tiktok search "skincare routine" --jsonl
 everyinfra search "AI agent frameworks 2026" --tool web --jsonl
 everyinfra search "https://everyinfra.com/en/docs" --tool read
 
-# Dynamic call for any of the 126 platforms & 954 actions
+# Dynamic call for any of the 127 platforms & 1,080 actions
 everyinfra catalog xiaohongshu
 everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ```
@@ -63,3 +63,12 @@ everyinfra call trustpilot reviews --param company=notion.so --jsonl
 - Docs: `https://everyinfra.com/en/docs?ref=d1-cli-b1`
 - Console: `https://everyinfra.com/app?ref=d1-cli-b1`
 - Pricing: `https://everyinfra.com/en/pricing?ref=d1-cli-b1`
+
+
+### Web Read / Map / Crawl (Firecrawl v1 410 替代 · `$0.69/1K`)
+```bash
+everyinfra read "https://everyinfra.com/en/docs"
+everyinfra map "https://everyinfra.com" --num 20 --jsonl
+everyinfra crawl "https://everyinfra.com/en/docs" "pricing and auth" --num 5
+everyinfra search "AI agent frameworks" --tool web --num 5 --jsonl
+```

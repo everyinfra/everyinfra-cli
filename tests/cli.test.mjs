@@ -132,3 +132,24 @@ test("runCli executes platform shortcut with injected stdout and mock fetch", as
   const out = JSON.parse(chunks.join("").trim());
   assert.deepEqual(out, { title: "XHS Demo", likes: 99 });
 });
+
+test("runCli supports Firecrawl v1 410 drop-in commands (read/scrape/map/crawl) and strict search 'q' param", async () => {
+  const seen = [];
+  const mockFetch = async (url, init) => {
+    seen.push({ url: String(url), body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ ok: true, data: { url: "https://example.com", text: "ok" } }), { status: 200 });
+  };
+  const sink = () => {};
+
+  assert.equal(await runCli(["read", "https://example.com", "--api-key", "ei_test"], { fetchImpl: mockFetch, stdout: sink }), 0);
+  assert.equal(await runCli(["scrape", "https://example.com", "--api-key", "ei_test"], { fetchImpl: mockFetch, stdout: sink }), 0);
+  assert.equal(await runCli(["map", "https://example.com", "--num", "10", "--api-key", "ei_test"], { fetchImpl: mockFetch, stdout: sink }), 0);
+  assert.equal(await runCli(["crawl", "https://example.com", "pricing docs", "--num", "5", "--api-key", "ei_test"], { fetchImpl: mockFetch, stdout: sink }), 0);
+  assert.equal(await runCli(["search", "agent benchmarks", "--tool", "web", "--num", "3", "--api-key", "ei_test"], { fetchImpl: mockFetch, stdout: sink }), 0);
+
+  assert.deepEqual(seen[0].body, { tool: "read", url: "https://example.com" });
+  assert.deepEqual(seen[1].body, { tool: "read", url: "https://example.com" });
+  assert.deepEqual(seen[2].body, { tool: "map", url: "https://example.com", num: 10 });
+  assert.deepEqual(seen[3].body, { tool: "crawl", url: "https://example.com", instructions: "pricing docs", num: 5 });
+  assert.deepEqual(seen[4].body, { tool: "web", q: "agent benchmarks", num: 3 });
+});

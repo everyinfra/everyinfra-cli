@@ -1,6 +1,6 @@
 # EveryInfra CLI (`@everyinfra/cli`)
 
-> **One cloud CLI for 126+ platforms (954 structured data APIs), 9 per-platform video transcripts & 17 web search tools.**
+> **One cloud CLI for 127+ platforms (1,080 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
 > **Zero local Chrome. Zero personal cookies. Zero account bans. Runs anywhere — Linux, Docker, CI, Claude Code, Cursor, Codex, and OpenClaw.**
 
 [![npm version](https://img.shields.io/npm/v/@everyinfra/cli?style=flat-square)](https://www.npmjs.com/package/@everyinfra/cli)
@@ -22,7 +22,7 @@ Local browser CLIs are great on a laptop, until you deploy to a headless Linux s
 | **Local Chrome / Extension** | Required (desktop session) | **None** — zero runtime dependencies, <40ms cold start |
 | **Personal Account Cookies** | Reuses your logged-in accounts | **None** — never touches your personal logins or cookies |
 | **Headless Linux / Docker / CI** | Fragile / heavy RAM | **Native** — works in any container, cron job, or GitHub Action |
-| **Platform Coverage** | Breaks when DOM selectors change | **126+ platforms / 954 structured APIs** maintained in the cloud |
+| **Platform Coverage** | Breaks when DOM selectors change | **127+ platforms / 1,080 structured APIs** maintained in the cloud |
 | **Agent Ergonomics** | Varies by adapter | **Deterministic JSON / `--jsonl` / `--fields`** + built-in `SKILL.md` |
 | **Pricing & Spend Control** | Free locally, high maintenance | **Pay-as-you-go USD from `$0.56/1K`** + per-key USD caps & RPM limits |
 
@@ -79,20 +79,33 @@ everyinfra reddit search "claude code" --fields title,score,url --jsonl
 everyinfra reddit subreddit_posts LocalLLaMA --jsonl
 everyinfra douyin search "露营装备" --jsonl
 
-# 17 web search & page extraction tools
-everyinfra search "AI agent frameworks 2026" --tool web --jsonl
-everyinfra search "https://everyinfra.com/en/docs" --tool read
+# 17 web read, sitemap, crawl & search tools ($0.69/1K — drop-in replacement for Firecrawl v1 HTTP 410)
+everyinfra read "https://everyinfra.com/en/docs"
+everyinfra map "https://everyinfra.com" --num 20 --jsonl
+everyinfra crawl "https://everyinfra.com/en/docs" "pricing and auth guides" --num 5
+everyinfra search "AI agent frameworks 2026" --tool web --num 5 --jsonl
 
-# Dynamic call for ANY of the 126 platforms & 954 capabilities
+# Dynamic call for ANY of the 127 platforms & 1,080 capabilities
 everyinfra catalog xiaohongshu
 everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ```
 
 ---
 
+## Migrating from Firecrawl v1 HTTP 410? (`$0.69 / 1K`, Pay-As-You-Go USD)
+
+| Legacy Firecrawl v1 | EveryInfra CLI (`$0.69 / 1K`) | REST (`POST /api/v1/search`) |
+|---|---|---|
+| `/v1/scrape` | `everyinfra read <url>` (or `scrape`) | `{"tool":"read","url":"..."}` |
+| `/v1/map` | `everyinfra map <url> --num 20` | `{"tool":"map","url":"...","num":20}` |
+| `/v1/crawl` | `everyinfra crawl <url> "docs" --num 5` | `{"tool":"crawl","url":"...","num":5,"instructions":"docs"}` |
+| `/v1/search` | `everyinfra search "<q>" --tool web --num 5` | `{"tool":"web","q":"...","num":5}` |
+
+---
+
 ## Install as an AI Agent Skill (Claude Code / Cursor / Codex / OpenClaw)
 
-Ship [`skills/`](./skills/everyinfra-cli/SKILL.md) (6 focused skills: `everyinfra-cli`, `xiaohongshu-data`, `youtube-transcript`, `douyin-tiktok-data`, `ecommerce-data-cli`, `reddit-x-research`) straight into your coding agent so it automatically reaches for `everyinfra` whenever you ask for live social, e-commerce, transcript, or web research data:
+Ship [`skills/`](./skills/everyinfra-cli/SKILL.md) (7 focused skills: `everyinfra-cli`, `xiaohongshu-data`, `youtube-transcript`, `douyin-tiktok-data`, `ecommerce-data-cli`, `reddit-x-research`, `web-markdown-crawler`) straight into your coding agent so it automatically reaches for `everyinfra` whenever you ask for live social, e-commerce, transcript, or web research data:
 
 ```bash
 npx skills add everyinfra/everyinfra-cli
@@ -116,7 +129,7 @@ everyinfra skill print
 ## Links
 
 - **Get an API Key**: [https://everyinfra.com/app?ref=d1-cli-b1](https://everyinfra.com/app?ref=d1-cli-b1)
-- **Full API Documentation (126 Platforms / 954 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
+- **Full API Documentation (127 Platforms / 1,080 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
 - **Transparent USD Pricing**: [https://everyinfra.com/en/pricing?ref=d1-cli-b1](https://everyinfra.com/en/pricing?ref=d1-cli-b1)
 - **Remote MCP Server**: [https://everyinfra.com/en/mcp-server?ref=d1-cli-b1](https://everyinfra.com/en/mcp-server?ref=d1-cli-b1)
 

@@ -21,7 +21,10 @@ import {
   resolvePlatform,
 } from "./shortcuts.js";
 
-const VERSION = "0.1.1";
+const VERSION = "0.1.2";
+
+const SEARCH_URL_TOOLS = new Set(["read", "map", "crawl", "lens", "similar"]);
+const SEARCH_TARGET_TOOLS = new Set(["harvest"]);
 
 const RESERVED_FLAGS = new Set([
   "jsonl",
@@ -212,20 +215,27 @@ export function parseArgv(argv: string[]): ParsedArgs {
 }
 
 function printHelp(): void {
-  const helpText = `EveryInfra CLI v${VERSION} — Cloud-native structured data for 126+ platforms (954 APIs)
+  const helpText = `EveryInfra CLI v${VERSION} — Cloud-native structured data for 127+ platforms (1,080 APIs) & 17 web search/crawl tools
 Zero local Chrome · Zero personal cookies · Zero account bans · Built for AI agents & CI
 
 USAGE
   everyinfra <platform> <action> [value] [--param k=v] [--jsonl] [--fields a,b]
+  everyinfra read <url>                     Extract clean Markdown/text from any URL ($0.69/1K; alias: scrape)
+  everyinfra map <url> [--num 20]           List a site's URL structure fast ($0.69/1K)
+  everyinfra crawl <url> [instructions]     Crawl multiple pages of a site ($0.69/1K)
+  everyinfra search <query> [--tool web|deep|news|forum|scholar|semantic|shopping|places|crosscheck|harvest]
   everyinfra call <platform> <action> [--param k=v] [--json '{...}']
-  everyinfra search <query> [--tool web|read|news|scholar|forum|shopping|places|deep]
-  everyinfra catalog [platform]             Browse 126 platforms & USD pricing (no key needed)
+  everyinfra catalog [platform]             Browse 127 platforms & USD pricing (no key needed)
   everyinfra sandbox                        Mint a free $0.05 instant trial key (no signup)
   everyinfra login [api_key]                Save API key to ~/.everyinfra/credentials.json
   everyinfra whoami                         Show current account balance & key status
   everyinfra skill [path|print]             Locate or print SKILL.md for Claude Code / Cursor
 
 SHORTCUT EXAMPLES
+  everyinfra read "https://everyinfra.com/en/docs"
+  everyinfra map "https://everyinfra.com" --num 10 --jsonl
+  everyinfra crawl "https://everyinfra.com/en/docs" "pricing and auth guides" --num 5
+  everyinfra search "AI agent frameworks 2026" --tool web --num 5 --jsonl
   everyinfra xhs search "AI Agent" --fields title,likes,url --jsonl
   everyinfra yt transcript "https://www.youtube.com/watch?v=k8MffCphXJY"
   everyinfra douyin search "露营装备" --jsonl
@@ -236,7 +246,6 @@ SHORTCUT EXAMPLES
   everyinfra reddit search "claude code" --fields title,score,url --jsonl
   everyinfra reddit subreddit_posts LocalLLaMA --jsonl
   everyinfra bilibili subtitles "https://www.bilibili.com/video/BV1..."
-  everyinfra search "AI agent frameworks 2026" --tool web --jsonl
 
 FLAGS
   --jsonl               Emit one compact JSON object per record (ideal for jq & agents)
@@ -463,14 +472,55 @@ export async function runCli(argv: string[], opts: RunCliOptions = {}): Promise<
     return 0;
   }
 
+  if (cmd === "read" || cmd === "scrape" || cmd === "map" || cmd === "crawl") {
+    if (!apiKey) emitMissingKeyError();
+    const tool = cmd === "scrape" ? "read" : cmd;
+    const reqParams: Record<string, unknown> = { ...parsed.params };
+    if (parsed.positionals[1] && !reqParams.url) {
+      reqParams.url = parsed.positionals[1];
+    }
+    if (tool === "crawl" && parsed.positionals.length > 2 && !reqParams.instructions) {
+      reqParams.instructions = parsed.positionals.slice(2).join(" ").trim();
+    }
+    if (!reqParams.url) {
+      writeOut(
+        JSON.stringify(
+          {
+            ok: false,
+            error: "missing_url",
+            message: `Expected: everyinfra ${cmd} <url>${tool === "crawl" ? " [instructions]" : ""}`,
+          },
+          null,
+          2
+        ) + "\n"
+      );
+      return 2;
+    }
+    const res = await client.search(tool, reqParams);
+    writeOut(
+      formatSuccessOutput(
+        { command: cmd, tool },
+        res,
+        { jsonl: parsed.jsonl, fields: parsed.fields, raw: parsed.raw, compact: parsed.compact }
+      ) + "\n"
+    );
+    return 0;
+  }
+
   if (cmd === "search") {
     if (!apiKey) emitMissingKeyError();
-    const tool = parsed.tool || "web";
+    const tool = (parsed.tool || "web").toLowerCase();
     const queryArg = parsed.positionals.slice(1).join(" ").trim();
     const reqParams: Record<string, unknown> = { ...parsed.params };
+    // Normalize legacy --query flag to gateway's strict `q` param when appropriate
+    if ("query" in reqParams && !("q" in reqParams) && !SEARCH_URL_TOOLS.has(tool) && !SEARCH_TARGET_TOOLS.has(tool)) {
+      reqParams.q = reqParams.query;
+      delete reqParams.query;
+    }
     if (queryArg) {
-      if (tool === "read" && !reqParams.url) reqParams.url = queryArg;
-      else if (!reqParams.query) reqParams.query = queryArg;
+      if (SEARCH_URL_TOOLS.has(tool) && !reqParams.url) reqParams.url = queryArg;
+      else if (SEARCH_TARGET_TOOLS.has(tool) && !reqParams.target) reqParams.target = queryArg;
+      else if (!reqParams.q) reqParams.q = queryArg;
     }
     const res = await client.search(tool, reqParams);
     writeOut(
@@ -505,7 +555,7 @@ export async function runCli(argv: string[], opts: RunCliOptions = {}): Promise<
           ok: false,
           error: "invalid_arguments",
           message: "Expected: everyinfra <platform> <action> [value] [--param k=v]",
-          hint: "Run `everyinfra catalog` to list all 126 platforms and 954 actions.",
+          hint: "Run `everyinfra catalog` to list all 127 platforms and 1,080 actions.",
         },
         null,
         2
