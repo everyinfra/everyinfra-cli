@@ -5,9 +5,13 @@ import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { EveryInfraApiError, EveryInfraClient } from "./client.js";
 import {
+  AUTH_GUIDE_URL,
+  COMPACT_CATALOG_URL,
   DOCS_URL,
   PRICING_URL,
+  SEARCH_ENDPOINT,
   SIGNUP_URL,
+  SOCIAL_ENDPOINT,
   getCredentialsPath,
   resolveApiKey,
   resolveBaseUrl,
@@ -21,7 +25,7 @@ import {
   resolvePlatform,
 } from "./shortcuts.js";
 
-const VERSION = "0.1.2";
+const VERSION = "0.1.3";
 
 const SEARCH_URL_TOOLS = new Set(["read", "map", "crawl", "lens", "similar"]);
 const SEARCH_TARGET_TOOLS = new Set(["harvest"]);
@@ -259,6 +263,9 @@ FLAGS
 
 GET STARTED
   Instant trial ($0.05, no signup):  everyinfra sandbox
+  Agent key guide (auth.md):         ${AUTH_GUIDE_URL}
+  Free compact catalog (145 plats):  ${COMPACT_CATALOG_URL}
+  Direct REST endpoints:             ${SOCIAL_ENDPOINT} (1688 slug: alibaba1688) | ${SEARCH_ENDPOINT} (17 tools)
   Create production API key:         ${SIGNUP_URL}
   Docs & USD Pricing ($0.56/1K+):    ${DOCS_URL}
 `;
@@ -271,9 +278,13 @@ function emitMissingKeyError(): never {
       {
         ok: false,
         error: "missing_api_key",
-        message: "No EveryInfra API key found.",
+        message: "Missing EVERYINFRA_API_KEY.",
         quick_start: {
           instant_sandbox_trial: "everyinfra sandbox",
+          auth_guide: AUTH_GUIDE_URL,
+          compact_catalog: COMPACT_CATALOG_URL,
+          social_endpoint: SOCIAL_ENDPOINT,
+          search_endpoint: SEARCH_ENDPOINT,
           create_api_key: SIGNUP_URL,
           pricing: PRICING_URL,
           docs: DOCS_URL,
@@ -284,9 +295,11 @@ function emitMissingKeyError(): never {
     ) + "\n"
   );
   process.stderr.write(
-    `\nTip: Run \`everyinfra sandbox\` for an instant $0.05 trial key (no signup),\n` +
-      `or create a production key at ${SIGNUP_URL}\n` +
-      `(pay-as-you-go USD from $0.56/1K with per-key spend caps and RPM limits).\n`
+    `\nTip: Missing EVERYINFRA_API_KEY.\n` +
+      `- Agent key guide: ${AUTH_GUIDE_URL}\n` +
+      `- Free compact catalog (145 platforms, 1,274 APIs; 1688 slug: alibaba1688): ${COMPACT_CATALOG_URL}\n` +
+      `- Instant $0.05 trial key (no signup): \`everyinfra sandbox\`\n` +
+      `- Console: ${SIGNUP_URL} (pay-as-you-go USD from $0.56/1K with per-key spend caps and RPM limits).\n`
   );
   process.exit(2);
 }

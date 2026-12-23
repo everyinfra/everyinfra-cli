@@ -8,7 +8,7 @@
 
 # EveryInfra CLI (`@everyinfra/cli`)
 
-> **One cloud CLI for 138+ platforms (1,142 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
+> **One cloud CLI for 145 platforms (1,274 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
 > **Zero local Chrome. Zero personal cookies. Zero account bans. Runs anywhere — Linux, Docker, CI, Claude Code, Cursor, Codex, and OpenClaw.**
 
 [![npm version](https://img.shields.io/npm/v/@everyinfra/cli?style=flat-square)](https://www.npmjs.com/package/@everyinfra/cli)
@@ -32,7 +32,7 @@ Local browser CLIs are great on a laptop, until you deploy to a headless Linux s
 | **Local Chrome / Extension** | Required (desktop session) | **None** — zero runtime dependencies, <40ms cold start |
 | **Personal Account Cookies** | Reuses your logged-in accounts | **None** — never touches your personal logins or cookies |
 | **Headless Linux / Docker / CI** | Fragile / heavy RAM | **Native** — works in any container, cron job, or GitHub Action |
-| **Platform Coverage** | Breaks when DOM selectors change | **138+ platforms / 1,142 structured APIs** maintained in the cloud |
+| **Platform Coverage** | Breaks when DOM selectors change | **145 platforms / 1,274 structured APIs** maintained in the cloud |
 | **Agent Ergonomics** | Varies by adapter | **Deterministic JSON / `--jsonl` / `--fields`** + built-in `SKILL.md` |
 | **Pricing & Spend Control** | Free locally, high maintenance | **Pay-as-you-go USD from `$0.56/1K`** + per-key USD caps & RPM limits |
 
@@ -60,7 +60,7 @@ uvx --from everyinfra-cli everyinfra catalog
 everyinfra sandbox
 ```
 
-Or create a production API key at **[everyinfra.com/app](https://everyinfra.com/app?ref=d1-cli-b1)** and save it:
+Or create a production API key at **[everyinfra.com/app](https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en)** (for autonomous agents, see **[everyinfra.com/auth.md](https://everyinfra.com/auth.md)**) and save it:
 
 ```bash
 everyinfra login ei_live_your_api_key
@@ -95,10 +95,31 @@ everyinfra map "https://everyinfra.com" --num 20 --jsonl
 everyinfra crawl "https://everyinfra.com/en/docs" "pricing and auth guides" --num 5
 everyinfra search "AI agent frameworks 2026" --tool web --num 5 --jsonl
 
-# Dynamic call for ANY of the 138 platforms & 1,142 capabilities
+# Dynamic call for ANY of the 145 platforms & 1,274 capabilities
 everyinfra catalog xiaohongshu
 everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ```
+
+### 4. Direct REST / `curl` Reference (Always include the `/api` prefix)
+
+```bash
+# Free compact catalog (145 platforms, 1,274 capabilities, live USD pricing)
+curl -s "https://api.everyinfra.com/api/v1/social/catalog?compact=1"
+
+# Platform structured data (note: 1688 platform slug is `alibaba1688`)
+curl -s -X POST "https://api.everyinfra.com/api/v1/social" \
+  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"platform":"alibaba1688","action":"search","params":{"keyword":"蓝牙耳机"}}'
+
+# 17 web search, read, map & crawl tools
+curl -s -X POST "https://api.everyinfra.com/api/v1/search" \
+  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"tool":"web","q":"AI agent frameworks 2026","num":5}'
+```
+
+Need an API key programmatically for an AI agent? Read [https://everyinfra.com/auth.md](https://everyinfra.com/auth.md).
 
 ---
 
@@ -138,8 +159,10 @@ everyinfra skill print
 
 ## Links
 
-- **Get an API Key**: [https://everyinfra.com/app?ref=d1-cli-b1](https://everyinfra.com/app?ref=d1-cli-b1)
-- **Full API Documentation (138 Platforms / 1,142 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
+- **Get an API Key**: [https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en](https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en)
+- **Agent Key Guide (`auth.md`)**: [https://everyinfra.com/auth.md](https://everyinfra.com/auth.md)
+- **Free Compact Catalog JSON**: [https://api.everyinfra.com/api/v1/social/catalog?compact=1](https://api.everyinfra.com/api/v1/social/catalog?compact=1)
+- **Full API Documentation (145 Platforms / 1,274 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
 - **Transparent USD Pricing**: [https://everyinfra.com/en/pricing?ref=d1-cli-b1](https://everyinfra.com/en/pricing?ref=d1-cli-b1)
 - **Remote MCP Server**: [https://everyinfra.com/en/mcp-server?ref=d1-cli-b1](https://everyinfra.com/en/mcp-server?ref=d1-cli-b1)
 - **Official Chrome Extension (`EveryInfra: Page Data to JSON & MCP`)**: [Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk)

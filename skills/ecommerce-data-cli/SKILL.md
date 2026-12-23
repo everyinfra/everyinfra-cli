@@ -11,7 +11,12 @@ Compare product catalogs, reviews, subsidies, and bestsellers across Pinduoduo, 
 
 ```bash
 npx @everyinfra/cli sandbox
-# Or production key: https://everyinfra.com/app?ref=d1-cli-ecom-b1
+# Agent key guide: https://everyinfra.com/auth.md
+# Free compact catalog: https://api.everyinfra.com/api/v1/social/catalog?compact=1
+# Direct REST (always include /api prefix; 1688 slug is alibaba1688):
+#   POST https://api.everyinfra.com/api/v1/social
+#   POST https://api.everyinfra.com/api/v1/search
+# Console: https://everyinfra.com/app?ref=d1-cli-ecom-b1&ui_locales=en
 ```
 
 ## Verified Commands

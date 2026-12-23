@@ -9,7 +9,7 @@
 # EveryInfra CLI（`@everyinfra/cli`）
 
 > **不想在服务器挂本地 Chrome，也不想冒着封个人主号的风险倒腾浏览器 Cookie？**
-> **一行云端 CLI 直调 138+ 平台（1,142 项结构化数据能力）、9 平台垂直视频字幕/转写与 17 种全网搜索——输出干净 JSON / JSONL，原生喂给 Claude Code、Cursor、Codex、OpenClaw 与 Linux/Docker 定时任务。**
+> **一行云端 CLI 直调 145 平台（1,274 项结构化数据能力）、9 平台垂直视频字幕/转写与 17 种全网搜索——输出干净 JSON / JSONL，原生喂给 Claude Code、Cursor、Codex、OpenClaw 与 Linux/Docker 定时任务。**
 
 [![npm version](https://img.shields.io/npm/v/@everyinfra/cli?style=flat-square)](https://www.npmjs.com/package/@everyinfra/cli)
 [![PyPI version](https://img.shields.io/pypi/v/everyinfra-cli?style=flat-square)](https://pypi.org/project/everyinfra-cli/)
@@ -28,7 +28,7 @@
 | **本地 Chrome / 浏览器扩展** | 必须常驻桌面浏览器 | **零浏览器依赖**（零第三方 runtime 依赖，冷启动 <40ms） |
 | **个人主号 Cookie 与封号风险** | 复用个人登录态，高频易风控 | **零个人 Cookie**，绝不触碰你的小红书/抖音/X/领英主号 |
 | **Linux / Docker / CI 服务器运行** | 难部署、吃内存、掉登录态 | **原生无头运行**，任意容器、Cron 与 GitHub Actions 秒跑 |
-| **覆盖平台与维护成本** | 页面改版即挂 | **云端维护 138+ 平台 / 1,142 项结构化接口**（含小红书/抖音/拼多多/1688/TikTok/YouTube/Reddit/Amazon） |
+| **覆盖平台与维护成本** | 页面改版即挂 | **云端维护 145 平台 / 1,274 项结构化接口**（含小红书/抖音/拼多多/1688(`alibaba1688`)/TikTok/YouTube/Reddit/Amazon） |
 | **AI Agent 喂食体验** | 格式不一 | **统一 `{ "ok": true, "data": ... }` + `--jsonl` + `--fields` 砍 Token** + 自带 `SKILL.md` |
 | **透明美元按量计费** | 隐性维护与封号成本高 | **按量 USD `$0.56/1K` 起**，支持**单 Key 美元花费上限与 RPM 限流** |
 
@@ -88,10 +88,31 @@ everyinfra douyin search "露营装备" --jsonl
 everyinfra search "AI agent frameworks 2026" --tool web --jsonl
 everyinfra search "https://everyinfra.com/en/docs" --tool read
 
-# 动态调用全部 127 平台 / 1,142 能力
+# 动态调用全部 145 平台 / 1,274 能力（免 Key 紧凑目录：https://api.everyinfra.com/api/v1/social/catalog?compact=1）
 everyinfra catalog xiaohongshu
 everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ```
+
+### 4. 直连 REST / `curl` 端点（务必带 `/api` 前缀）
+
+```bash
+# 免 Key 紧凑目录（145 平台 / 1,274 能力 + 实时美元价）
+curl -s "https://api.everyinfra.com/api/v1/social/catalog?compact=1"
+
+# 平台结构化数据（1688 真 slug 为 alibaba1688）
+curl -s -X POST "https://api.everyinfra.com/api/v1/social" \
+  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"platform":"alibaba1688","action":"search","params":{"keyword":"蓝牙耳机"}}'
+
+# 17 种全网搜索 / 正文读取 / 爬取
+curl -s -X POST "https://api.everyinfra.com/api/v1/search" \
+  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"tool":"web","q":"AI agent frameworks 2026","num":5}'
+```
+
+Agent 无 Key 获取指南：[https://everyinfra.com/auth.md](https://everyinfra.com/auth.md)
 
 ---
 
@@ -106,7 +127,9 @@ npx skills add everyinfra/everyinfra-cli
 ## 相关链接
 
 - **创建 API Key**：[https://everyinfra.com/app?ref=d1-cli-b1](https://everyinfra.com/app?ref=d1-cli-b1)
-- **完整接口文档（127 平台 / 1,142 能力）**：[https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
+- **Agent Key 获取指南（`auth.md`）**：[https://everyinfra.com/auth.md](https://everyinfra.com/auth.md)
+- **免 Key 紧凑目录 JSON**：[https://api.everyinfra.com/api/v1/social/catalog?compact=1](https://api.everyinfra.com/api/v1/social/catalog?compact=1)
+- **完整接口文档（145 平台 / 1,274 能力）**：[https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
 - **透明美元价格表**：[https://everyinfra.com/en/pricing?ref=d1-cli-b1](https://everyinfra.com/en/pricing?ref=d1-cli-b1)
 - **Remote MCP 接入文档**：[https://everyinfra.com/en/mcp-server?ref=d1-cli-b1](https://everyinfra.com/en/mcp-server?ref=d1-cli-b1)
 

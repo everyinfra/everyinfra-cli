@@ -63,12 +63,20 @@ export class EveryInfraClient {
     const headers: Record<string, string> = {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "@everyinfra/cli/0.1.0",
+      "User-Agent": "@everyinfra/cli/0.1.3",
     };
     if (this.apiKey) {
       headers.Authorization = `Bearer ${this.apiKey}`;
     } else if (requireAuth) {
-      throw new EveryInfraApiError("Missing EveryInfra API key", 401, { code: "missing_api_key" });
+      throw new EveryInfraApiError(
+        "Missing EVERYINFRA_API_KEY. Agent key guide: https://everyinfra.com/auth.md | Free compact catalog: https://api.everyinfra.com/api/v1/social/catalog?compact=1",
+        401,
+        {
+          code: "missing_api_key",
+          auth_guide: "https://everyinfra.com/auth.md",
+          compact_catalog: "https://api.everyinfra.com/api/v1/social/catalog?compact=1",
+        }
+      );
     }
     if (idempotencyKey) {
       headers["Idempotency-Key"] = idempotencyKey;

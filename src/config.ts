@@ -10,9 +10,13 @@ export interface StoredCredentials {
 }
 
 export const DEFAULT_BASE_URL = "https://api.everyinfra.com";
-export const SIGNUP_URL = "https://everyinfra.com/app?ref=d1-cli-b1";
+export const SIGNUP_URL = "https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en";
 export const DOCS_URL = "https://everyinfra.com/en/docs?ref=d1-cli-b1";
 export const PRICING_URL = "https://everyinfra.com/en/pricing?ref=d1-cli-b1";
+export const AUTH_GUIDE_URL = "https://everyinfra.com/auth.md";
+export const COMPACT_CATALOG_URL = "https://api.everyinfra.com/api/v1/social/catalog?compact=1";
+export const SOCIAL_ENDPOINT = "https://api.everyinfra.com/api/v1/social";
+export const SEARCH_ENDPOINT = "https://api.everyinfra.com/api/v1/search";
 
 export function getConfigDir(): string {
   const custom = process.env.EVERYINFRA_CONFIG_DIR;
