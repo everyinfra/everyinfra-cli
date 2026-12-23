@@ -158,7 +158,7 @@ everyinfra skill print
 
 ## Built for Production Pipelines & AI Agents
 
-- **Deterministic JSON envelope**: `{ "ok": true, "platform": "...", "action": "...", "data": ... }`
+- **Deterministic JSON straight from the gateway (no LLM HTML-to-JSON parsing)**: `{ "ok": true, "platform": "...", "action": "...", "data": ... }` — stop burning model output tokens or paying for broken JSON retries when structured web data is what you actually need.
 - **Token-saving `--fields` + `--jsonl`**: project only the keys your LLM needs (`--fields title,likes,url`) and stream 1 JSON object per line into `jq`, `xargs`, or agent context windows.
 - **Built-in resilience**: automatic `Idempotency-Key` headers, exponential backoff on `429`/`502`/`503`/`504`, and automatic `202` async `job_id` polling (`--async` to return immediately).
 - **Transparent USD pricing**: from **`$0.56/1K`** calls (native video captions `$0.56/1K`, long-video ASR `$2.50/1K min`), with per-key USD spend caps and RPM limits.
