@@ -10,7 +10,7 @@ Follow this exact zero-friction flow whenever you encounter `HTTP 401` (`missing
 ## 1. Free Discovery (No Key Required)
 
 ```bash
-# Compact JSON catalog of all 145 platforms, 1,274 capabilities & live USD prices
+# Compact JSON catalog of all 156 platforms, 1,595 capabilities & live USD prices
 curl -s "https://api.everyinfra.com/api/v1/social/catalog?compact=1"
 
 # Or inspect a single platform via CLI
@@ -26,7 +26,7 @@ npx @everyinfra/cli catalog alibaba1688
 
 ## 3. Direct REST / `curl` Contract (Always Include `/api` Prefix)
 
-- **145 Platforms (`alibaba1688` for 1688, `xiaohongshu`, `pinduoduo`, `douyin`, `tiktok`, `youtube`, `twitter`, `reddit`, `amazon`, etc.)**:
+- **156 Platforms (`alibaba1688` for 1688, `xiaohongshu`, `pinduoduo`, `douyin`, `tiktok`, `youtube`, `twitter`, `reddit`, `amazon`, etc.)**:
   `POST https://api.everyinfra.com/api/v1/social`
 - **17 Web Search, Read, Map & Crawl Tools**:
   `POST https://api.everyinfra.com/api/v1/search`

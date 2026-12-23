@@ -64,7 +64,7 @@ export const ACTION_ALIASES: Record<string, Record<string, string>> = {
 };
 
 // Verified primary positional parameter name for common (platform, action) pairs
-// Derived directly from live GET /api/v1/social/catalog (126 platforms / 954 capabilities).
+// Derived directly from live GET /api/v1/social/catalog (156 platforms / 1,595 capabilities).
 const SPECIFIC_POSITIONAL_PARAM: Record<string, string> = {
   "amazon:shop_info": "seller_id",
   "bilibili:profile": "user_id",

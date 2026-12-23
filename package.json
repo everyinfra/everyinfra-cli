@@ -1,7 +1,7 @@
 {
   "name": "@everyinfra/cli",
   "version": "0.1.3",
-  "description": "Cloud-native CLI for 145 platforms (1,274 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools — zero local Chrome, zero personal cookies, zero account bans. Built for AI agents (Claude Code, Cursor, Codex, OpenClaw) and pipelines.",
+  "description": "Cloud-native CLI for 156 platforms (1,595 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools — zero local Chrome, zero personal cookies, zero account bans. Built for AI agents (Claude Code, Cursor, Codex, OpenClaw) and pipelines.",
   "type": "module",
   "license": "MIT",
   "author": "EveryInfra <hello@everyinfra.com>",

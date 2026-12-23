@@ -240,7 +240,7 @@ export function parseArgv(argv: string[]): ParsedArgs {
 }
 
 function printHelp(): void {
-  const helpText = `EveryInfra CLI v${VERSION} — Cloud-native structured data for 127+ platforms (1,080 APIs) & 17 web search/crawl tools
+  const helpText = `EveryInfra CLI v${VERSION} — Cloud-native structured data for 156 platforms (1,595 APIs) & 17 web search/crawl tools
 Zero local Chrome · Zero personal cookies · Zero account bans · Built for AI agents & CI
 
 USAGE
@@ -250,7 +250,7 @@ USAGE
   everyinfra crawl <url> [instructions]     Crawl multiple pages of a site ($0.69/1K)
   everyinfra search <query> [--tool web|deep|news|forum|scholar|semantic|shopping|places|crosscheck|harvest]
   everyinfra call <platform> <action> [--param k=v] [--json '{...}']
-  everyinfra catalog [platform]             Browse 127 platforms & USD pricing (no key needed)
+  everyinfra catalog [platform]             Browse 156 platforms & USD pricing (no key needed)
   everyinfra sandbox                        Mint a free $0.05 instant trial key (no signup)
   everyinfra login [api_key]                Save API key to ~/.everyinfra/credentials.json
   everyinfra whoami                         Show current account balance & key status
@@ -318,7 +318,7 @@ function emitMissingKeyError(): never {
   process.stderr.write(
     `\nTip: Missing EVERYINFRA_API_KEY.\n` +
       `- Agent key guide: ${AUTH_GUIDE_URL}\n` +
-      `- Free compact catalog (145 platforms, 1,274 APIs; 1688 slug: alibaba1688): ${COMPACT_CATALOG_URL}\n` +
+      `- Free compact catalog (156 platforms, 1,595 APIs; 1688 slug: alibaba1688): ${COMPACT_CATALOG_URL}\n` +
       `- Instant $0.05 trial key (no signup): \`everyinfra sandbox\`\n` +
       `- Console: ${SIGNUP_URL} (pay-as-you-go USD from $0.56/1K with per-key spend caps and RPM limits).\n`
   );
@@ -650,7 +650,7 @@ export async function runCli(argv: string[], opts: RunCliOptions = {}): Promise<
           ok: false,
           error: "invalid_arguments",
           message: "Expected: everyinfra <platform> <action> [value] [--param k=v]",
-          hint: "Run `everyinfra catalog` to list all 127 platforms and 1,080 actions.",
+          hint: "Run `everyinfra catalog` to list all 156 platforms and 1,595 actions.",
         },
         null,
         2
