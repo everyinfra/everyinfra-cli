@@ -1,6 +1,6 @@
 ---
 name: everyinfra-cli
-description: Use when a coding agent needs live structured JSON/JSONL from 145 platforms (1,274 APIs: Xiaohongshu, Douyin, Pinduoduo, 1688/alibaba1688, TikTok, YouTube, X, Reddit, Amazon, Instagram, LinkedIn, Google Maps), 9 per-platform video transcripts, or 17 web search/Markdown crawl tools — zero local Chrome, zero personal cookies, ~350 tokens vs 55K-token MCP bloat.
+description: "Use when a coding agent needs live structured JSON/JSONL from 145 platforms (1,274 APIs: Xiaohongshu, Douyin, Pinduoduo, 1688/alibaba1688, TikTok, YouTube, X, Reddit, Amazon, Instagram, LinkedIn, Google Maps), 9 per-platform video transcripts, or 17 web search/Markdown crawl tools — zero local Chrome, zero personal cookies, ~350 tokens vs 55K-token MCP bloat."
 ---
 
 # EveryInfra Cloud CLI (`@everyinfra/cli`)
