@@ -8,7 +8,8 @@
 
 # EveryInfra CLI (`@everyinfra/cli`)
 
-> **One cloud CLI for 156 platforms (1,595 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
+> **One cloud CLI for 156 platforms (1,595 structured data APIs across 11 categories), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
+> **No-signup Bearer API key from `$10 USD` in seconds**: [everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1) · Autonomous agents: read [everyinfra.com/auth.md](https://everyinfra.com/auth.md) (`POST /api/v1/prepaid-keys`).
 > **Zero local Chrome. Zero personal cookies. Zero account bans. Runs anywhere — Linux, Docker, CI, Claude Code, Cursor, Codex, and OpenClaw.**
 
 [![npm version](https://img.shields.io/npm/v/@everyinfra/cli?style=flat-square)](https://www.npmjs.com/package/@everyinfra/cli)
@@ -60,7 +61,7 @@ uvx --from everyinfra-cli everyinfra catalog
 everyinfra sandbox
 ```
 
-Or create a production API key at **[everyinfra.com/app](https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en)** (for autonomous agents, see **[everyinfra.com/auth.md](https://everyinfra.com/auth.md)**) and save it:
+Or grab a **no-signup Bearer API key from `$10 USD`** at **[everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1)** (autonomous agents: **[everyinfra.com/auth.md](https://everyinfra.com/auth.md)** / `POST /api/v1/prepaid-keys`; full console at **[everyinfra.com/app](https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en)**) and save it:
 
 ```bash
 everyinfra login ei_live_your_api_key

@@ -11,6 +11,7 @@ export interface StoredCredentials {
 
 export const DEFAULT_BASE_URL = "https://api.everyinfra.com";
 export const SIGNUP_URL = "https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en";
+export const PREPAID_URL = "https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1";
 export const DOCS_URL = "https://everyinfra.com/en/docs?ref=d1-cli-b1";
 export const PRICING_URL = "https://everyinfra.com/en/pricing?ref=d1-cli-b1";
 export const AUTH_GUIDE_URL = "https://everyinfra.com/auth.md";

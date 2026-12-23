@@ -8,6 +8,7 @@
 
 # EveryInfra CLI（`@everyinfra/cli`）
 
+> **免注册先付 `$10` 美元秒拿 Bearer API Key**：[everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1) · AI Agent 自主购 Key 指南：[everyinfra.com/auth.md](https://everyinfra.com/auth.md)（支持 `POST /api/v1/prepaid-keys`）。
 > **不想在服务器挂本地 Chrome，也不想冒着封个人主号的风险倒腾浏览器 Cookie？**
 > **一行云端 CLI 直调 156 平台（1,595 项结构化数据能力）、9 平台垂直视频字幕/转写与 17 种全网搜索——输出干净 JSON / JSONL，原生喂给 Claude Code、Cursor、Codex、OpenClaw 与 Linux/Docker 定时任务。**
 

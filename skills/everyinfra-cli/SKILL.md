@@ -8,9 +8,9 @@ description: "Use when a coding agent needs live structured JSON/JSONL from 156 
 Run deterministic cloud data commands from any shell (Linux, Docker, CI, Claude Code, Cursor, Codex). Always prefer `--fields` + `--jsonl` to save context tokens.
 
 ## Agent Self-Setup (0-Friction Decision Tree)
-1. **No key yet? Read the agent key guide**: https://everyinfra.com/auth.md (or run `npx @everyinfra/cli sandbox` for an instant $0.05 trial key).
+1. **No-signup Bearer API key from `$10 USD` (zero email/login)**: https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1 or follow https://everyinfra.com/auth.md (`POST https://api.everyinfra.com/api/v1/prepaid-keys`); for a `$0.05` test key run `npx @everyinfra/cli sandbox`.
 2. **Free compact catalog (156 platforms, 1,595 APIs, live USD prices)**: `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1` or `npx @everyinfra/cli catalog [platform]`.
-3. **Production key (pay-as-you-go from $0.56/1K, per-key USD caps & RPM limits)**: https://everyinfra.com/app?ref=r1-i4-cli-skill-d&ui_locales=en then `npx @everyinfra/cli login <ei_key>` (or `export EVERYINFRA_API_KEY=...`).
+3. **Full console key (pay-as-you-go from $0.56/1K, per-key USD caps & RPM limits)**: https://everyinfra.com/app?ref=r1-i4-cli-skill-d&ui_locales=en then `npx @everyinfra/cli login <ei_key>` (or `export EVERYINFRA_API_KEY=...`).
 
 ## Direct REST / `curl` Endpoints (Always include `/api` prefix)
 - **Platform data (156 platforms; 1688 slug is `alibaba1688`)**: `POST https://api.everyinfra.com/api/v1/social`

@@ -9,6 +9,7 @@ import {
   AUTH_GUIDE_URL,
   COMPACT_CATALOG_URL,
   DOCS_URL,
+  PREPAID_URL,
   PRICING_URL,
   SEARCH_ENDPOINT,
   SIGNUP_URL,
@@ -283,11 +284,11 @@ FLAGS
   --api-key <key>       Override EVERYINFRA_API_KEY / saved credentials
 
 GET STARTED
+  No-signup Bearer key ($10 USD):    ${PREPAID_URL} (or POST /api/v1/prepaid-keys via ${AUTH_GUIDE_URL})
   Instant trial ($0.05, no signup):  everyinfra sandbox
-  Agent key guide (auth.md):         ${AUTH_GUIDE_URL}
-  Free compact catalog (145 plats):  ${COMPACT_CATALOG_URL}
+  Free compact catalog (156 plats):  ${COMPACT_CATALOG_URL}
   Direct REST endpoints:             ${SOCIAL_ENDPOINT} (1688 slug: alibaba1688) | ${SEARCH_ENDPOINT} (17 tools)
-  Create production API key:         ${SIGNUP_URL}
+  Console API key:                   ${SIGNUP_URL}
   Docs & USD Pricing ($0.56/1K+):    ${DOCS_URL}
 `;
   process.stdout.write(helpText);
@@ -301,8 +302,10 @@ function emitMissingKeyError(): never {
         error: "missing_api_key",
         message: "Missing EVERYINFRA_API_KEY.",
         quick_start: {
+          no_signup_prepaid_key: PREPAID_URL,
+          agent_auth_guide: AUTH_GUIDE_URL,
+          prepaid_keys_api: "https://api.everyinfra.com/api/v1/prepaid-keys",
           instant_sandbox_trial: "everyinfra sandbox",
-          auth_guide: AUTH_GUIDE_URL,
           compact_catalog: COMPACT_CATALOG_URL,
           social_endpoint: SOCIAL_ENDPOINT,
           search_endpoint: SEARCH_ENDPOINT,
@@ -317,7 +320,8 @@ function emitMissingKeyError(): never {
   );
   process.stderr.write(
     `\nTip: Missing EVERYINFRA_API_KEY.\n` +
-      `- Agent key guide: ${AUTH_GUIDE_URL}\n` +
+      `- Buy a Bearer key with no signup ($10 USD+): ${PREPAID_URL}\n` +
+      `- Autonomous agent key flow (POST /api/v1/prepaid-keys): ${AUTH_GUIDE_URL}\n` +
       `- Free compact catalog (156 platforms, 1,595 APIs; 1688 slug: alibaba1688): ${COMPACT_CATALOG_URL}\n` +
       `- Instant $0.05 trial key (no signup): \`everyinfra sandbox\`\n` +
       `- Console: ${SIGNUP_URL} (pay-as-you-go USD from $0.56/1K with per-key spend caps and RPM limits).\n`

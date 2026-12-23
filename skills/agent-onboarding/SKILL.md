@@ -20,7 +20,7 @@ npx @everyinfra/cli catalog alibaba1688
 
 ## 2. Obtain an API Key
 
-- **Autonomous Agent Key Guide (recommended for agents)**: Read https://everyinfra.com/auth.md and follow the instructions to create a key with your user's approval.
+- **No-Signup Instant Bearer Key (from `$10 USD`, zero email/login)**: Open https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1 or have the agent call `POST https://api.everyinfra.com/api/v1/prepaid-keys` following https://everyinfra.com/auth.md (key returned immediately once the user pays).
 - **Instant `$0.05` Trial Key (no signup)**: Run `npx @everyinfra/cli sandbox` (saves an `ei_sbx_` key locally).
 - **Console Key (pay-as-you-go USD from `$0.56/1K`, per-key spend caps & RPM limits)**: https://everyinfra.com/app?ref=d1-agent-onb-b1&ui_locales=en
 
