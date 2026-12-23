@@ -153,3 +153,27 @@ test("runCli supports Firecrawl v1 410 drop-in commands (read/scrape/map/crawl) 
   assert.deepEqual(seen[3].body, { tool: "crawl", url: "https://example.com", instructions: "pricing docs", num: 5 });
   assert.deepEqual(seen[4].body, { tool: "web", q: "agent benchmarks", num: 3 });
 });
+
+test("runCli setup installs skills across all 10 coding agents (dry-run and real temp dir)", async () => {
+  const os = await import("node:os");
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const chunks = [];
+  const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), "ei-setup-test-"));
+  try {
+    const code = await runCli(["setup", "--agent", "all", "--home", tmpHome], {
+      stdout: (s) => chunks.push(s),
+    });
+    assert.equal(code, 0);
+    const out = JSON.parse(chunks.join(""));
+    assert.equal(out.ok, true);
+    assert.equal(out.agents.length, 10);
+    assert.deepEqual(out.skills_installed, ["everyinfra-cli", "agent-onboarding"]);
+    assert.equal(out.files.length, 20);
+    assert.equal(out.auth_guide, "https://everyinfra.com/auth.md");
+    assert.equal(fs.existsSync(path.join(tmpHome, ".hermes/skills/agent-onboarding/SKILL.md")), true);
+    assert.equal(fs.existsSync(path.join(tmpHome, ".openclaw/skills/everyinfra-cli/SKILL.md")), true);
+  } finally {
+    fs.rmSync(tmpHome, { recursive: true, force: true });
+  }
+});

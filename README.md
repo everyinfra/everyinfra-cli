@@ -134,12 +134,17 @@ Need an API key programmatically for an AI agent? Read [https://everyinfra.com/a
 
 ---
 
-## Install as an AI Agent Skill (Claude Code / Cursor / Codex / OpenClaw)
+## Install as an AI Agent Skill (10 Coding Agents in One Command)
 
-Ship [`skills/`](./skills/everyinfra-cli/SKILL.md) (7 focused skills: `everyinfra-cli`, `xiaohongshu-data`, `youtube-transcript`, `douyin-tiktok-data`, `ecommerce-data-cli`, `reddit-x-research`, `web-markdown-crawler`) straight into your coding agent so it automatically reaches for `everyinfra` whenever you ask for live social, e-commerce, transcript, or web research data:
+Ship [`skills/`](./skills/everyinfra-cli/SKILL.md) (**8 focused skills**: `everyinfra-cli`, `agent-onboarding`, `xiaohongshu-data`, `youtube-transcript`, `douyin-tiktok-data`, `ecommerce-data-cli`, `reddit-x-research`, `web-markdown-crawler`) straight into **Claude Code, Cursor, Codex, Windsurf, Gemini CLI, Antigravity, Amp, Zed, Hermes Agent, or OpenClaw**:
 
 ```bash
+# Universal skills.sh installer
 npx skills add everyinfra/everyinfra-cli
+
+# Or one-command multi-agent setup (supports claude, cursor, codex, windsurf, gemini, antigravity, amp, zed, hermes, openclaw, all)
+npx @everyinfra/cli setup --agent hermes
+npx @everyinfra/cli setup --agent all --dry-run
 ```
 
 Or inspect the bundled skill file anytime:

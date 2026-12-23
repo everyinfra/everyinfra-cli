@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
@@ -48,6 +49,26 @@ const RESERVED_FLAGS = new Set([
   "v",
   "ref",
 ]);
+
+const AGENT_SKILL_DIRS: Record<string, string> = {
+  claude: ".claude/skills",
+  cursor: ".cursor/skills",
+  codex: ".codex/skills",
+  windsurf: ".codeium/windsurf/skills",
+  gemini: ".gemini/skills",
+  antigravity: ".gemini/config/skills",
+  amp: ".config/agents/skills",
+  zed: ".config/zed/skills",
+  hermes: ".hermes/skills",
+  openclaw: ".openclaw/skills",
+};
+
+const AGENT_ALIASES: Record<string, string> = {
+  "claude-code": "claude",
+  ampcode: "amp",
+  "hermes-agent": "hermes",
+  "gemini-cli": "gemini",
+};
 
 export interface ParsedArgs {
   positionals: string[];
@@ -340,6 +361,67 @@ export async function runCli(argv: string[], opts: RunCliOptions = {}): Promise<
   const baseUrl = resolveBaseUrl(parsed.baseUrl);
   const apiKey = resolveApiKey(parsed.apiKey);
   const client = new EveryInfraClient({ apiKey, baseUrl, fetchImpl: opts.fetchImpl });
+
+  if (cmd === "setup") {
+    const rawAgent = String(parsed.params.agent ?? parsed.positionals[1] ?? "claude").toLowerCase();
+    const dryRun = Boolean(parsed.params["dry-run"] || parsed.params.dryRun);
+    const homeDir = String(parsed.params.home ?? process.env.EVERYINFRA_HOME ?? os.homedir());
+    const requested = rawAgent === "all"
+      ? Object.keys(AGENT_SKILL_DIRS)
+      : rawAgent.split(",").map((s) => AGENT_ALIASES[s.trim()] ?? s.trim()).filter(Boolean);
+    const unknown = requested.filter((a) => !(a in AGENT_SKILL_DIRS));
+    if (unknown.length > 0) {
+      writeOut(
+        JSON.stringify(
+          {
+            ok: false,
+            error: "unknown_agent",
+            unknown,
+            supported_agents: [...Object.keys(AGENT_SKILL_DIRS), "all"],
+          },
+          null,
+          2
+        ) + "\n"
+      );
+      return 2;
+    }
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    const skillsRoot = path.resolve(here, "../skills");
+    const bundled = ["everyinfra-cli", "agent-onboarding"].filter((s) =>
+      fs.existsSync(path.join(skillsRoot, s, "SKILL.md"))
+    );
+    const files: string[] = [];
+    for (const agent of requested) {
+      const baseDir = path.join(homeDir, AGENT_SKILL_DIRS[agent]);
+      for (const skillName of bundled) {
+        const destDir = path.join(baseDir, skillName);
+        const destFile = path.join(destDir, "SKILL.md");
+        if (!dryRun) {
+          fs.mkdirSync(destDir, { recursive: true });
+          fs.copyFileSync(path.join(skillsRoot, skillName, "SKILL.md"), destFile);
+        }
+        files.push(destFile);
+      }
+    }
+    writeOut(
+      JSON.stringify(
+        {
+          ok: true,
+          command: "setup",
+          dry_run: dryRun,
+          agents: requested,
+          skills_installed: bundled,
+          files,
+          mcp_endpoint: "https://api.everyinfra.com/mcp",
+          auth_guide: AUTH_GUIDE_URL,
+          compact_catalog: COMPACT_CATALOG_URL,
+        },
+        null,
+        2
+      ) + "\n"
+    );
+    return 0;
+  }
 
   if (cmd === "skill") {
     const sub = (parsed.positionals[1] || "path").toLowerCase();
