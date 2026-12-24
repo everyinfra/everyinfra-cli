@@ -24,6 +24,29 @@
 
 ---
 
+## 30-Second Commercial Workflows (Copy-Paste ROI Commands)
+
+Automate high-ROI public-data pipelines straight from your terminal, cron, or AI coding agent (pay-as-you-go USD from `$0.56/1K`, no-signup key at [everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=d1-mm-cli-b1)):
+
+```bash
+# MM-01 · High-Intent Lead Hunting (<$1 per batch -> B2B/agency CRM)
+everyinfra reddit search "looking for scraping api alternative" --jsonl
+
+# MM-02 · Competitor Ad Spy Radar (facebook/ads $0.0118/call — replace $100-$300/mo AdSpy)
+everyinfra call facebook ads --json '{"keyword":"AI workflow","country":"US"}' --jsonl
+
+# MM-03 · E-Commerce Arbitrage & Review Gaps (1688 slug: alibaba1688 vs Amazon)
+everyinfra call alibaba1688 search --json '{"keyword":"portable espresso maker"}' --jsonl
+
+# MM-04 · 24/7 Viral Creator Transcript Monitor ($0.56/1K native captions, 9 platforms)
+everyinfra yt transcript "https://www.youtube.com/watch?v=k8MffCphXJY"
+
+# MM-06 · 95%+ Margin AI Agency Delivery Stack (install into 10 coding agents in 1 command)
+everyinfra setup --agent all
+```
+
+---
+
 ## Why Cloud CLI Instead of Local Browser / Cookie Scrapers?
 
 Local browser CLIs are great on a laptop, until you deploy to a headless Linux server, hit rate limits, or risk locking your personal Xiaohongshu / X / LinkedIn / Douyin account.
