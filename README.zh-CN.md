@@ -22,6 +22,29 @@
 
 ---
 
+## 30 秒直接跑通的 5 大商业变现命令（公开数据 · 纯 USD 按量）
+
+不仅保硬核参数与 JSON Schema，直接复制下面 5 条命令即可落地高 ROI 业务流（免注册 `$10` 美元起直拿 Key：[everyinfra.com/prepaid](https://everyinfra.com/prepaid?ref=d1-mm-clizh-b1)）：
+
+```bash
+# MM-01 · 关键词精准捞客（API 花不到 $1 抓公开求购/替代帖进 CRM）
+everyinfra xhs search "求推荐 AI 自动化工具" --fields title,likes,url --jsonl
+
+# MM-02 · 竞品投流广告雷达（facebook/ads $0.0118/次，替代 $100-$300/月 AdSpy）
+everyinfra call facebook ads --json '{"keyword":"AI workflow","country":"US"}' --jsonl
+
+# MM-03 · 电商差评挖需求 & 1688 选品套利（1688 平台 ID 为 alibaba1688）
+everyinfra call alibaba1688 search --json '{"keyword":"便携咖啡机"}' --jsonl
+
+# MM-04 · 对标大号 24h 字幕拆解（9 平台原生字幕 $0.56/1K，月盯百号仅几美元）
+everyinfra yt transcript "https://www.youtube.com/watch?v=k8MffCphXJY"
+
+# MM-06 · AI 代理商 95%+ 高毛利交付底盘（一行同步 10 大 AI 编程宿主）
+everyinfra setup --agent all
+```
+
+---
+
 ## 为什么选云端免维护 CLI，而不是本地浏览器 / Cookie 方案？
 
 | 维度 | 本地浏览器 / Cookie CLI | **EveryInfra 云端 CLI（`@everyinfra/cli`）** |
