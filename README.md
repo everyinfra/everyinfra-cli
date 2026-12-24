@@ -2,13 +2,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">
-    <img alt="EveryInfra CLI — Cloud-native structured data for 160 platforms" src="./assets/d1-everyinfra-cli-banner-1280x640-light.png" width="100%">
+    <img alt="EveryInfra CLI — Cloud-native structured data for 171 platforms" src="./assets/d1-everyinfra-cli-banner-1280x640-light.png" width="100%">
   </picture>
 </p>
 
 # EveryInfra CLI (`@everyinfra/cli`)
 
-> **One cloud CLI for 160 platforms (1,713 structured data APIs across 11 categories), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
+> **One cloud CLI for 171 platforms (1,753 structured data APIs across 11 categories), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
 > **No-signup Bearer API key from `$10 USD` in seconds**: [everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1) · Autonomous agents: read [everyinfra.com/auth.md](https://everyinfra.com/auth.md) (`POST /api/v1/prepaid-keys`).
 > **Zero local Chrome. Zero personal cookies. Zero account bans. Runs anywhere — Linux, Docker, CI, Claude Code, Cursor, Codex, and OpenClaw.**
 
@@ -57,7 +57,7 @@ Local browser CLIs are great on a laptop, until you deploy to a headless Linux s
 | **Local Chrome / Extension** | Required (desktop session) | **None** — zero runtime dependencies, <40ms cold start |
 | **Personal Account Cookies** | Reuses your logged-in accounts | **None** — never touches your personal logins or cookies |
 | **Headless Linux / Docker / CI** | Fragile / heavy RAM | **Native** — works in any container, cron job, or GitHub Action |
-| **Platform Coverage** | Breaks when DOM selectors change | **160 platforms / 1,713 structured APIs** maintained in the cloud |
+| **Platform Coverage** | Breaks when DOM selectors change | **171 platforms / 1,753 structured APIs** maintained in the cloud |
 | **Agent Ergonomics** | Varies by adapter | **Deterministic JSON / `--jsonl` / `--fields`** + built-in `SKILL.md` |
 | **Pricing & Spend Control** | Free locally, high maintenance | **Pay-as-you-go USD from `$0.56/1K`** + per-key USD caps & RPM limits |
 
@@ -120,7 +120,7 @@ everyinfra map "https://everyinfra.com" --num 20 --jsonl
 everyinfra crawl "https://everyinfra.com/en/docs" "pricing and auth guides" --num 5
 everyinfra search "AI agent frameworks 2026" --tool web --num 5 --jsonl
 
-# Dynamic call for ANY of the 160 platforms & 1,713 capabilities
+# Dynamic call for ANY of the 171 platforms & 1,753 capabilities
 everyinfra catalog xiaohongshu
 everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ```
@@ -128,7 +128,7 @@ everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ### 4. Direct REST / `curl` Reference (Always include the `/api` prefix)
 
 ```bash
-# Free compact catalog (160 platforms, 1,713 capabilities, live USD pricing)
+# Free compact catalog (171 platforms, 1,753 capabilities, live USD pricing)
 curl -s "https://api.everyinfra.com/api/v1/social/catalog?compact=1"
 
 # Platform structured data (note: 1688 platform slug is `alibaba1688`)
@@ -192,7 +192,7 @@ everyinfra skill print
 - **Get an API Key**: [https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en](https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en)
 - **Agent Key Guide (`auth.md`)**: [https://everyinfra.com/auth.md](https://everyinfra.com/auth.md)
 - **Free Compact Catalog JSON**: [https://api.everyinfra.com/api/v1/social/catalog?compact=1](https://api.everyinfra.com/api/v1/social/catalog?compact=1)
-- **Full API Documentation (160 Platforms / 1,713 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
+- **Full API Documentation (171 Platforms / 1,753 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
 - **Transparent USD Pricing**: [https://everyinfra.com/en/pricing?ref=d1-cli-b1](https://everyinfra.com/en/pricing?ref=d1-cli-b1)
 - **Remote MCP Server**: [https://everyinfra.com/en/mcp-server?ref=d1-cli-b1](https://everyinfra.com/en/mcp-server?ref=d1-cli-b1)
 - **Official Browser Extensions (`EveryInfra: Page Data to JSON & MCP`)**: [Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) · [Firefox Add-ons](https://addons.mozilla.org/addon/everyinfra-json-mcp/)
