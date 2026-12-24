@@ -15,6 +15,7 @@
 [![npm version](https://img.shields.io/npm/v/@everyinfra/cli?style=flat-square)](https://www.npmjs.com/package/@everyinfra/cli)
 [![PyPI version](https://img.shields.io/pypi/v/everyinfra-cli?style=flat-square)](https://pypi.org/project/everyinfra-cli/)
 [![Official Chrome Extension](https://img.shields.io/badge/Chrome_Extension-Page_Data_to_JSON_%26_MCP-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk)
+[![Official Firefox Add-on](https://img.shields.io/badge/Firefox_Add--on-Page_Data_to_JSON_%26_MCP-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/addon/everyinfra-json-mcp/)
 [![GitMCP Docs](https://img.shields.io/badge/GitMCP-Agent_Docs-111827?style=flat-square)](https://gitmcp.io/everyinfra/everyinfra-cli)
 [![中文文档](https://img.shields.io/badge/docs-%E4%B8%AD%E6%96%87-0F766E?style=flat-square)](./README.zh-CN.md)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
@@ -194,7 +195,7 @@ everyinfra skill print
 - **Full API Documentation (156 Platforms / 1,595 APIs)**: [https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
 - **Transparent USD Pricing**: [https://everyinfra.com/en/pricing?ref=d1-cli-b1](https://everyinfra.com/en/pricing?ref=d1-cli-b1)
 - **Remote MCP Server**: [https://everyinfra.com/en/mcp-server?ref=d1-cli-b1](https://everyinfra.com/en/mcp-server?ref=d1-cli-b1)
-- **Official Chrome Extension (`EveryInfra: Page Data to JSON & MCP`)**: [Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk)
+- **Official Browser Extensions (`EveryInfra: Page Data to JSON & MCP`)**: [Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) · [Firefox Add-ons](https://addons.mozilla.org/addon/everyinfra-json-mcp/)
 
 ## License
 
