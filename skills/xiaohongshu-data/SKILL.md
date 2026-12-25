@@ -10,7 +10,7 @@ Fetch structured Xiaohongshu notes, comments, and profiles directly in JSON/JSON
 ## Quick Setup
 
 ```bash
-# Instant $0.05 trial key (no signup)
+# Instant sandbox trial key (no signup)
 npx @everyinfra/cli sandbox
 # Or production key: https://everyinfra.com/app?ref=d1-cli-xhs-b1
 npx @everyinfra/cli login ei_live_your_key

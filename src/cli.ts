@@ -252,7 +252,7 @@ USAGE
   everyinfra search <query> [--tool web|deep|news|forum|scholar|semantic|shopping|places|crosscheck|harvest]
   everyinfra call <platform> <action> [--param k=v] [--json '{...}']
   everyinfra catalog [platform]             Browse 156 platforms & USD pricing (no key needed)
-  everyinfra sandbox                        Mint a free $0.05 instant trial key (no signup)
+  everyinfra sandbox                        Mint a free instant sandbox trial key (no signup)
   everyinfra login [api_key]                Save API key to ~/.everyinfra/credentials.json
   everyinfra whoami                         Show current account balance & key status
   everyinfra skill [path|print]             Locate or print SKILL.md for Claude Code / Cursor
@@ -285,7 +285,7 @@ FLAGS
 
 GET STARTED
   No-signup Bearer key ($10 USD):    ${PREPAID_URL} (or POST /api/v1/prepaid-keys via ${AUTH_GUIDE_URL})
-  Instant trial ($0.05, no signup):  everyinfra sandbox
+  Instant sandbox trial (no signup):  everyinfra sandbox
   Free compact catalog (156 plats):  ${COMPACT_CATALOG_URL}
   Direct REST endpoints:             ${SOCIAL_ENDPOINT} (1688 slug: alibaba1688) | ${SEARCH_ENDPOINT} (17 tools)
   Console API key:                   ${SIGNUP_URL}
@@ -323,7 +323,7 @@ function emitMissingKeyError(): never {
       `- Buy a Bearer key with no signup ($10 USD+): ${PREPAID_URL}\n` +
       `- Autonomous agent key flow (POST /api/v1/prepaid-keys): ${AUTH_GUIDE_URL}\n` +
       `- Free compact catalog (156 platforms, 1,595 APIs; 1688 slug: alibaba1688): ${COMPACT_CATALOG_URL}\n` +
-      `- Instant $0.05 trial key (no signup): \`everyinfra sandbox\`\n` +
+      `- Instant sandbox trial key (no signup): \`everyinfra sandbox\`\n` +
       `- Console: ${SIGNUP_URL} (pay-as-you-go USD from $0.56/1K with per-key spend caps and RPM limits).\n`
   );
   process.exit(2);

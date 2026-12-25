@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">
-    <img alt="EveryInfra CLI — 171 平台云端结构化数据命令行工具" src="./assets/d1-everyinfra-cli-banner-1280x640-light.png" width="100%">
+    <img alt="EveryInfra CLI — 176 平台云端结构化数据命令行工具" src="./assets/d1-everyinfra-cli-banner-1280x640-light.png" width="100%">
   </picture>
 </p>
 
@@ -10,7 +10,7 @@
 
 > **免注册先付 `$10` 美元秒拿 Bearer API Key**：[everyinfra.com/prepaid](https://everyinfra.com/prepaid?ref=d1-payfirst-cli-b1) · AI Agent 自主购 Key 指南：[everyinfra.com/auth.md](https://everyinfra.com/auth.md)（支持 `POST /api/v1/prepaid-keys`）。
 > **不想在服务器挂本地 Chrome，也不想冒着封个人主号的风险倒腾浏览器 Cookie？**
-> **一行云端 CLI 直调 171 平台（1,753 项结构化数据能力）、9 平台垂直视频字幕/转写与 17 种全网搜索——输出干净 JSON / JSONL，原生喂给 Claude Code、Cursor、Codex、OpenClaw 与 Linux/Docker 定时任务。**
+> **一行云端 CLI 直调 176 平台（1,785 项结构化数据能力）、9 平台垂直视频字幕/转写与 17 种全网搜索——输出干净 JSON / JSONL，原生喂给 Claude Code、Cursor、Codex、OpenClaw 与 Linux/Docker 定时任务。**
 
 [![npm version](https://img.shields.io/npm/v/@everyinfra/cli?style=flat-square)](https://www.npmjs.com/package/@everyinfra/cli)
 [![PyPI version](https://img.shields.io/pypi/v/everyinfra-cli?style=flat-square)](https://pypi.org/project/everyinfra-cli/)
@@ -54,7 +54,7 @@ everyinfra setup --agent all
 | **本地 Chrome / 浏览器扩展** | 必须常驻桌面浏览器 | **零浏览器依赖**（零第三方 runtime 依赖，冷启动 <40ms） |
 | **个人主号 Cookie 与封号风险** | 复用个人登录态，高频易风控 | **零个人 Cookie**，绝不触碰你的小红书/抖音/X/领英主号 |
 | **Linux / Docker / CI 服务器运行** | 难部署、吃内存、掉登录态 | **原生无头运行**，任意容器、Cron 与 GitHub Actions 秒跑 |
-| **覆盖平台与维护成本** | 页面改版即挂 | **云端维护 171 平台 / 1,753 项结构化接口**（含小红书/抖音/拼多多/1688(`alibaba1688`)/百度地图(`baidu_maps`)/TikTok/YouTube/Reddit/Amazon） |
+| **覆盖平台与维护成本** | 页面改版即挂 | **云端维护 176 平台 / 1,785 项结构化接口**（含小红书/抖音/拼多多/1688(`alibaba1688`)/百度地图(`baidu_maps`)/TikTok/YouTube/Reddit/Amazon） |
 | **AI Agent 喂食体验** | 格式不一 | **统一 `{ "ok": true, "data": ... }` + `--jsonl` + `--fields` 砍 Token** + 自带 `SKILL.md` |
 | **透明美元按量计费** | 隐性维护与封号成本高 | **按量 USD `$0.56/1K` 起**，支持**单 Key 美元花费上限与 RPM 限流** |
 
@@ -76,7 +76,7 @@ uvx --from everyinfra-cli everyinfra catalog
 # 或：pip install everyinfra-cli && everyinfra catalog
 ```
 
-### 2. 零注册免费领 `$0.05` 沙盒体验金（1 秒实跑）
+### 2. 零注册免费领 免注册沙盒体验 Key（1 秒实跑）
 
 ```bash
 everyinfra sandbox
@@ -114,7 +114,7 @@ everyinfra douyin search "露营装备" --jsonl
 everyinfra search "AI agent frameworks 2026" --tool web --jsonl
 everyinfra search "https://everyinfra.com/en/docs" --tool read
 
-# 动态调用全部 171 平台 / 1,753 能力（免 Key 紧凑目录：https://api.everyinfra.com/api/v1/social/catalog?compact=1）
+# 动态调用全部 176 平台 / 1,785 能力（免 Key 紧凑目录：https://api.everyinfra.com/api/v1/social/catalog?compact=1）
 everyinfra catalog xiaohongshu
 everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ```
@@ -122,7 +122,7 @@ everyinfra call trustpilot reviews --param company=notion.so --jsonl
 ### 4. 直连 REST / `curl` 端点（务必带 `/api` 前缀）
 
 ```bash
-# 免 Key 紧凑目录（171 平台 / 1,753 能力 + 实时美元价）
+# 免 Key 紧凑目录（176 平台 / 1,785 能力 + 实时美元价）
 curl -s "https://api.everyinfra.com/api/v1/social/catalog?compact=1"
 
 # 平台结构化数据（1688 真 slug 为 alibaba1688）
@@ -155,7 +155,7 @@ npx skills add everyinfra/everyinfra-cli
 - **创建 API Key**：[https://everyinfra.com/app?ref=d1-cli-b1](https://everyinfra.com/app?ref=d1-cli-b1)
 - **Agent Key 获取指南（`auth.md`）**：[https://everyinfra.com/auth.md](https://everyinfra.com/auth.md)
 - **免 Key 紧凑目录 JSON**：[https://api.everyinfra.com/api/v1/social/catalog?compact=1](https://api.everyinfra.com/api/v1/social/catalog?compact=1)
-- **完整接口文档（171 平台 / 1,753 能力）**：[https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
+- **完整接口文档（176 平台 / 1,785 能力）**：[https://everyinfra.com/en/docs?ref=d1-cli-b1](https://everyinfra.com/en/docs?ref=d1-cli-b1)
 - **透明美元价格表**：[https://everyinfra.com/en/pricing?ref=d1-cli-b1](https://everyinfra.com/en/pricing?ref=d1-cli-b1)
 - **Remote MCP 接入文档**：[https://everyinfra.com/en/mcp-server?ref=d1-cli-b1](https://everyinfra.com/en/mcp-server?ref=d1-cli-b1)
 
