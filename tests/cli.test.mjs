@@ -29,6 +29,16 @@ test("platform & action alias resolution matches live catalog", () => {
   assert.equal(inferPositionalParamName("douyin", "profile"), "user_id");
   assert.equal(inferPositionalParamName("bilibili", "profile"), "user_id");
   assert.equal(inferPositionalParamName("trustpilot", "reviews"), "company");
+  assert.equal(resolvePlatform("maps"), "google_maps_reviews");
+  assert.equal(resolvePlatform("gmaps"), "google_maps_reviews");
+  assert.equal(resolvePlatform("wb"), "wildberries");
+  assert.equal(resolvePlatform("bmaps"), "baidu_maps");
+  assert.equal(resolvePlatform("ta"), "tripadvisor");
+  assert.equal(inferPositionalParamName("google_maps_reviews", "reviews"), "url");
+  assert.equal(inferPositionalParamName("coupang", "product_detail"), "product_id");
+  assert.equal(inferPositionalParamName("wildberries", "reviews"), "product_id");
+  assert.equal(inferPositionalParamName("baidu_maps", "place_detail"), "place_id");
+  assert.equal(inferPositionalParamName("tripadvisor", "reviews"), "url");
   assert.equal(inferPositionalParamName("unknown_platform", "profile"), null);
 });
 

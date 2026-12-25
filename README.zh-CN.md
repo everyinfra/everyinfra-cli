@@ -16,6 +16,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/everyinfra-cli?style=flat-square)](https://pypi.org/project/everyinfra-cli/)
 [![官方 Chrome 扩展](https://img.shields.io/badge/Chrome_扩展-Page_Data_to_JSON_%26_MCP-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk)
 [![官方 Firefox 扩展](https://img.shields.io/badge/Firefox_扩展-Page_Data_to_JSON_%26_MCP-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/addon/everyinfra-json-mcp/)
+[![DeepWiki](https://img.shields.io/badge/DeepWiki-AI_%E4%BB%A3%E7%A0%81%E7%9F%A5%E8%AF%86%E5%BA%93-0F172A?style=flat-square)](https://deepwiki.com/everyinfra/everyinfra-cli)
 [![English README](https://img.shields.io/badge/docs-English-1D4ED8?style=flat-square)](./README.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
 
