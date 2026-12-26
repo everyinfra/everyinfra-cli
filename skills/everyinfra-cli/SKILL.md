@@ -1,6 +1,6 @@
 ---
 name: everyinfra-cli
-description: "Use when a coding agent needs live structured JSON/JSONL from 176 platforms (1,818 APIs: Xiaohongshu, Douyin, Pinduoduo, 1688/alibaba1688, TikTok, YouTube, X, Reddit, Amazon, Instagram, LinkedIn, Google Maps), 9 per-platform video transcripts, or 17 web search/Markdown crawl tools — zero local Chrome, zero personal cookies, ~350 tokens vs 55K-token MCP bloat."
+description: "Use when a coding agent needs live structured JSON/JSONL from 176 platforms (1,820 APIs: Xiaohongshu, Douyin, Pinduoduo, 1688/alibaba1688, TikTok, YouTube, X, Reddit, Amazon, Instagram, LinkedIn, Google Maps), 9 per-platform video transcripts, or 17 web search/Markdown crawl tools — zero local Chrome, zero personal cookies, ~350 tokens vs 55K-token MCP bloat."
 ---
 
 # EveryInfra Cloud CLI (`@everyinfra/cli`)
@@ -9,7 +9,7 @@ Run deterministic cloud data commands from any shell (Linux, Docker, CI, Claude 
 
 ## Agent Self-Setup (0-Friction Decision Tree)
 1. **No-signup Bearer API key from `$10 USD` (zero email/login)**: https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1 or follow https://everyinfra.com/auth.md (`POST https://api.everyinfra.com/api/v1/prepaid-keys`); for a `sandbox` test key run `npx @everyinfra/cli sandbox`.
-2. **Free compact catalog (176 platforms, 1,818 APIs, live USD prices)**: `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1` or `npx @everyinfra/cli catalog [platform]`.
+2. **Free compact catalog (176 platforms, 1,820 APIs, live USD prices)**: `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1` or `npx @everyinfra/cli catalog [platform]`.
 3. **Full console key (pay-as-you-go from $0.56/1K, per-key USD caps & RPM limits)**: https://everyinfra.com/app?ref=r1-i4-cli-skill-d&ui_locales=en then `npx @everyinfra/cli login <ei_key>` (or `export EVERYINFRA_API_KEY=...`).
 
 ## Direct REST / `curl` Endpoints (Always include `/api` prefix)

@@ -1,7 +1,7 @@
 {
   "name": "@everyinfra/cli",
-  "version": "0.1.3",
-  "description": "Cloud-native CLI for 176 platforms (1,818 structured data APIs), 9 per-platform video transcripts & 17 web read/map/crawl/search tools — zero local Chrome, zero personal cookies, zero account bans. Built for AI agents (Claude Code, Cursor, Codex, OpenClaw) and pipelines.",
+  "version": "0.1.4",
+  "description": "Cloud-native CLI for 176 platforms (1,820 Data & SEO/GEO APIs), 9 per-platform video transcripts & 17 AI search/read/map/crawl tools — zero local Chrome, zero personal cookies. Pay-as-you-go USD from $0.56/1K; failed synchronous calls are not charged.",
   "type": "module",
   "license": "MIT",
   "author": "EveryInfra <hello@everyinfra.com>",
