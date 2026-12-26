@@ -1,4 +1,6 @@
 <p align="center">
+
+> **⚡ Get Running in 30 Seconds (`176` platforms / `1,820` Data & SEO/GEO APIs + `17` AI search · Failed synchronous calls are not charged)**: [🔑 Get API Key (Console)](https://everyinfra.com/app?ref=d1-cli-app-1227) · [⚡ Instant Prepaid Key ($10+)](https://everyinfra.com/en/prepaid?ref=d1-cli-pre-1227) · [💲 Pricing (USD)](https://everyinfra.com/en/pricing?ref=d1-cli-price-1227) · [🤖 Remote MCP Server](https://everyinfra.com/en/mcp-server?ref=d1-cli-mcp-1227)
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">

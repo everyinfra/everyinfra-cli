@@ -1,4 +1,6 @@
 <p align="center">
+
+> **⚡ 30 秒领 Key 开跑（`176` 平台 / `1,820` 数据与 SEO/GEO 接口 + `17` AI 搜索 · 同步调用失败不收费）**：[🔑 免费领 API Key (控制台)](https://everyinfra.com/app?ref=d1-cli-app-1227) · [⚡ 免注册秒买 Key ($10起)](https://everyinfra.com/prepaid?ref=d1-cli-pre-1227) · [💲 透明美元价目](https://everyinfra.com/pricing?ref=d1-cli-price-1227) · [🤖 远程 MCP](https://everyinfra.com/mcp-server?ref=d1-cli-mcp-1227)
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">
