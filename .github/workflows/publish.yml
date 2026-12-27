@@ -5,6 +5,12 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run npm pack --dry-run instead of publishing"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,15 +18,36 @@ permissions:
 
 jobs:
   publish:
+    name: Publish @everyinfra/cli via npm OIDC Trusted Publishing
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+
+      - name: Set up Node.js (npm >= 11.5.1 for OIDC Trusted Publishing)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 22
-          registry-url: "https://registry.npmjs.org"
-      - run: npm install
-      - run: npm test
-      - run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          node-version: "lts/*"
+
+      - name: Ensure npm >= 11.5.1
+        run: |
+          npm --version
+          node -e 'const [maj, min, pat] = require("child_process").execSync("npm -v").toString().trim().split(".").map(Number); if (maj < 11 || (maj === 11 && min < 5) || (maj === 11 && min === 5 && pat < 1)) process.exit(1);' || npm install -g npm@latest
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Typecheck & test
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Verify package name & publish via OIDC
+        run: |
+          node -e 'const p = require("./package.json"); if (p.name !== "@everyinfra/cli") throw new Error("Unexpected package name: " + p.name);'
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            npm pack --dry-run
+          else
+            npm publish --provenance --access public
+          fi
