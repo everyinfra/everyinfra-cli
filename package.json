@@ -1,7 +1,7 @@
 {
   "name": "@everyinfra/cli",
-  "version": "0.1.6",
-  "description": "Cloud-native CLI for 183 platforms (1,872 Data & SEO/GEO APIs), 9 per-platform video transcripts & 17 AI search/read/map/crawl tools — zero local Chrome, zero personal cookies. Pay-as-you-go USD from $0.56/1K; failed synchronous calls are not charged.",
+  "version": "0.1.7",
+  "description": "Cloud-native CLI for 183 platforms (1,872 Data & SEO/GEO APIs), 9 per-platform video transcripts & 17 AI search/read/map/crawl tools \u2014 zero local Chrome, zero personal cookies. Pay-as-you-go USD from $0.56/1K; failed synchronous calls are not charged.",
   "type": "module",
   "license": "MIT",
   "author": "EveryInfra <hello@everyinfra.com>",

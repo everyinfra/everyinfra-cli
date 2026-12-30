@@ -1,6 +1,6 @@
 <p align="center">
 
-> **⚡ 30 秒领 Key 开跑（`176` 平台 / `1,872` 数据与 SEO/GEO 接口 + `17` AI 搜索 · 同步调用失败不收费）**：[🔑 免费领 API Key (控制台)](https://everyinfra.com/app?ref=d1-cli-app-1227) · [⚡ 免注册秒买 Key ($10起)](https://everyinfra.com/prepaid?ref=d1-cli-pre-1227) · [💲 透明美元价目](https://everyinfra.com/pricing?ref=d1-cli-price-1227) · [🤖 远程 MCP](https://everyinfra.com/mcp-server?ref=d1-cli-mcp-1227)
+> **⚡ 30 秒领 Key 开跑（`183` 平台 / `1,872` 数据与 SEO/GEO 接口 + `17` AI 搜索 · 同步调用失败不收费）**：[🔑 免费领 API Key (控制台)](https://everyinfra.com/app?ref=d1-cli-app-1227) · [⚡ 免注册秒买 Key ($10起)](https://everyinfra.com/prepaid?ref=d1-cli-pre-1227) · [💲 透明美元价目](https://everyinfra.com/pricing?ref=d1-cli-price-1227) · [🤖 远程 MCP](https://everyinfra.com/mcp-server?ref=d1-cli-mcp-1227)
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">
@@ -9,6 +9,8 @@
 </p>
 
 # EveryInfra CLI（`@everyinfra/cli`）
+
+[![n8n Official Verified Node Partner](https://img.shields.io/badge/n8n-Verified%20Node%20Partner-EA4B71?style=flat-square&logo=n8n&logoColor=white)](https://badges.n8n.io/954ad268-fdc3-4491-8810-1a9c19dab55f)
 
 > **免注册先付 `$10` 美元秒拿 Bearer API Key**：[everyinfra.com/prepaid](https://everyinfra.com/prepaid?ref=d1-payfirst-cli-b1) · AI Agent 自主购 Key 指南：[everyinfra.com/auth.md](https://everyinfra.com/auth.md)（支持 `POST /api/v1/prepaid-keys`）。
 > **不想在服务器挂本地 Chrome，也不想冒着封个人主号的风险倒腾浏览器 Cookie？**

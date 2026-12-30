@@ -1,6 +1,6 @@
 <p align="center">
 
-> **⚡ Get Running in 30 Seconds (`176` platforms / `1,872` Data & SEO/GEO APIs + `17` AI search · Failed synchronous calls are not charged)**: [🔑 Get API Key (Console)](https://everyinfra.com/app?ref=d1-cli-app-1227) · [⚡ Instant Prepaid Key ($10+)](https://everyinfra.com/en/prepaid?ref=d1-cli-pre-1227) · [💲 Pricing (USD)](https://everyinfra.com/en/pricing?ref=d1-cli-price-1227) · [🤖 Remote MCP Server](https://everyinfra.com/en/mcp-server?ref=d1-cli-mcp-1227)
+> **⚡ Get Running in 30 Seconds (`183` platforms / `1,872` Data & SEO/GEO APIs + `17` AI search · Failed synchronous calls are not charged)**: [🔑 Get API Key (Console)](https://everyinfra.com/app?ref=d1-cli-app-1227) · [⚡ Instant Prepaid Key ($10+)](https://everyinfra.com/en/prepaid?ref=d1-cli-pre-1227) · [💲 Pricing (USD)](https://everyinfra.com/en/pricing?ref=d1-cli-price-1227) · [🤖 Remote MCP Server](https://everyinfra.com/en/mcp-server?ref=d1-cli-mcp-1227)
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/d1-everyinfra-cli-banner-1280x640-light.png">
@@ -9,6 +9,8 @@
 </p>
 
 # EveryInfra CLI (`@everyinfra/cli`)
+
+[![n8n Official Verified Node Partner](https://img.shields.io/badge/n8n-Verified%20Node%20Partner-EA4B71?style=flat-square&logo=n8n&logoColor=white)](https://badges.n8n.io/954ad268-fdc3-4491-8810-1a9c19dab55f)
 
 > **One cloud CLI for 183 platforms (1,872 structured data APIs across 11 categories), 9 per-platform video transcripts & 17 web read/map/crawl/search tools.**
 > **No-signup Bearer API key from `$10 USD` in seconds**: [everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1) · Autonomous agents: read [everyinfra.com/auth.md](https://everyinfra.com/auth.md) (`POST /api/v1/prepaid-keys`).
