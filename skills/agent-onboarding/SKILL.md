@@ -10,7 +10,7 @@ Follow this exact zero-friction flow whenever you encounter `HTTP 401` (`missing
 ## 1. Free Discovery (No Key Required)
 
 ```bash
-# Compact JSON catalog of all 184 platforms, 1,913 capabilities & live USD prices
+# Compact JSON catalog of all 184 platforms, 1,914 capabilities & live USD prices
 curl -s "https://api.everyinfra.com/api/v1/social/catalog?compact=1"
 
 # Or inspect a single platform via CLI
