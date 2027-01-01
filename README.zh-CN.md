@@ -148,11 +148,20 @@ Agent 无 Key 获取指南：[https://everyinfra.com/auth.md](https://everyinfra
 
 ## 一行装进 Claude Code / Cursor / Codex / OpenClaw
 
-仓库内置 6 套标准 [`skills/`](./skills/everyinfra-cli/SKILL.md)（`everyinfra-cli` / `xiaohongshu-data` / `youtube-transcript` / `douyin-tiktok-data` / `ecommerce-data-cli` / `reddit-x-research`），让你的编程 Agent 自动学会在终端用一行命令拉实时数据：
+仓库内置 8 套标准 [`skills/`](./skills/everyinfra-cli/SKILL.md)（`everyinfra-cli` / `agent-onboarding` / `xiaohongshu-data` / `youtube-transcript` / `douyin-tiktok-data` / `ecommerce-data-cli` / `reddit-x-research` / `web-markdown-crawler`），让你的编程 Agent 自动学会在终端用一行命令拉实时数据：
 
 ```bash
 npx skills add everyinfra/everyinfra-cli
 ```
+
+## 生产安全护栏与零安装只读远程 MCP
+
+完整可运行示例与离线单测见 [`examples/budget-guard-and-readonly-mcp/`](./examples/budget-guard-and-readonly-mcp/)（CI 自动执行 [`tests/budget-guard-mcp.test.mjs`](./tests/budget-guard-mcp.test.mjs)）：
+
+- **单次预算硬顶（`max_cost_usd`）**：顶层传 `max_cost_usd`，超预算直接返 `HTTP 422 max_cost_exceeded` 且不重试、**同步调用失败不收费**；
+- **子 Key 美元封顶（`spend_limit_usd`）**：通过 `POST /api/v1/customer-keys`（`order_id`、`customer_id`、`spend_limit_usd`）为单机或 Agent 签发硬顶子密钥，随时 `POST /api/v1/customer-keys/{key_id}/disable` 一键吊销；
+- **24 小时 `Idempotency-Key` 幂等重试**：应对瞬时 `429`/`502`/`503`/`504` 不重复扣费；
+- **零安装远程只读 HTTPS MCP**：直连 `https://api.everyinfra.com/mcp`（中国大陆直连 `https://api-cn.everyinfra.com/mcp`），`10` 枚固定元工具经现网实测 **`9/10` 标 `readOnlyHint: true`、`10/10` 标 `destructiveHint: false`**，不触碰本机磁盘与 `.env`。运营主体：**EveryInfra LLC**。
 
 ## 相关链接
 

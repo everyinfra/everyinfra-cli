@@ -64,7 +64,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && node -e \"const fs=require('fs'); fs.chmodSync('dist/cli.js', 0o755);\"",
-    "test": "npm run build && node --test tests/cli.test.mjs",
+    "test": "npm run build && node --test tests/cli.test.mjs tests/budget-guard-mcp.test.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {

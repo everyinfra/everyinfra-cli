@@ -93,7 +93,7 @@ everyinfra sandbox
 Or grab a **no-signup Bearer API key from `$10 USD`** at **[everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=d1-payfirst-cli-b1)** (autonomous agents: **[everyinfra.com/auth.md](https://everyinfra.com/auth.md)** / `POST /api/v1/prepaid-keys`; full console at **[everyinfra.com/app](https://everyinfra.com/app?ref=d1-cli-b1&ui_locales=en)**) and save it:
 
 ```bash
-everyinfra login ei_live_your_api_key
+everyinfra login <your-everyinfra-api-key>
 ```
 
 ### 3. Pull clean JSON / JSONL straight into `jq` or your AI agent
@@ -189,8 +189,32 @@ everyinfra skill print
 
 - **Deterministic JSON straight from the gateway (no LLM HTML-to-JSON parsing)**: `{ "ok": true, "platform": "...", "action": "...", "data": ... }` — stop burning model output tokens or paying for broken JSON retries when structured web data is what you actually need.
 - **Token-saving `--fields` + `--jsonl`**: project only the keys your LLM needs (`--fields title,likes,url`) and stream 1 JSON object per line into `jq`, `xargs`, or agent context windows.
-- **Built-in resilience**: automatic `Idempotency-Key` headers, exponential backoff on `429`/`502`/`503`/`504`, and automatic `202` async `job_id` polling (`--async` to return immediately).
-- **Transparent USD pricing**: from **`$0.56/1K`** calls (native video captions `$0.56/1K`, long-video ASR `$2.50/1K min`), with per-key USD spend caps and RPM limits.
+- **Built-in resilience (`Idempotency-Key` 24h)**: automatic `Idempotency-Key` headers prevent double-charges across `429`/`502`/`503`/`504` exponential backoff retries, plus automatic `202` async `job_id` polling (`--async` to return immediately).
+- **Transparent pure-USD pricing**: from **`$0.56/1K`** calls (native video captions `$0.56/1K`, long-video ASR `$2.50/1K min`), **Failed synchronous calls are not charged**, operated by **EveryInfra LLC**.
+
+---
+
+## Security, Budget Guards (`max_cost_usd` / `spend_limit_usd`) & Zero-Install Remote MCP
+
+See [`examples/budget-guard-and-readonly-mcp/`](./examples/budget-guard-and-readonly-mcp/) (verified in CI by [`tests/budget-guard-mcp.test.mjs`](./tests/budget-guard-mcp.test.mjs)) for runnable Node.js ESM code covering all four production safeguards:
+
+| Safeguard | Mechanism | Protection |
+| --- | --- | --- |
+| **Per-Call Hard Cap** | Top-level `max_cost_usd` on `POST /api/v1/social` | Returns `HTTP 422 max_cost_exceeded` at `$0.00` before execution (fail-fast, never retried) |
+| **Per-Key Hard USD Ceiling** | `POST /api/v1/customer-keys` (`order_id`, `customer_id`, `spend_limit_usd`) + `/disable` | Isolates each developer laptop, CI runner, or customer to a strict USD limit without exposing your main balance |
+| **24h Safe Retries** | Stable `Idempotency-Key` header | Prevents double-charges across transient `429`/`502`/`503`/`504` network retries |
+| **Zero-Install Remote HTTPS MCP** | `POST https://api.everyinfra.com/mcp` (`api-cn.everyinfra.com/mcp`) | **10 fixed meta-tools** (`9/10` `readOnlyHint: true`, `10/10` `destructiveHint: false`); zero local `stdio` package install or host `.env`/`~/.ssh` access |
+
+```bash
+# Verify live MCP read-only annotations with zero install & no API key
+curl -sS https://api.everyinfra.com/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' \
+| python3 -c 'import sys,json; ts=json.load(sys.stdin)["result"]["tools"]; ro=sum(t["annotations"]["readOnlyHint"] for t in ts); nd=sum(not t["annotations"]["destructiveHint"] for t in ts); print(f"tools={len(ts)} readOnly={ro}/{len(ts)} nonDestructive={nd}/{len(ts)}")'
+```
+
+Docs: [Per-Key USD Spend Limits](https://everyinfra.com/en/customer-keys?ref=d1-cli-sec-0102) · [Remote MCP Server](https://everyinfra.com/en/mcp-server?ref=d1-cli-sec-0102)
 
 ## Links
 
