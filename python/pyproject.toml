@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "everyinfra-cli"
+version = "0.1.15"
+description = "Cloud-native zero-dependency CLI for 184 platforms (1,914 Data & SEO/GEO APIs across 11 categories), 9 per-platform video transcripts & 17 AI search/read/map/crawl tools. Pay-as-you-go USD from $0.56/1K; failed synchronous calls are not charged."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "EveryInfra", email = "hello@everyinfra.com" }]
+keywords = [
+    "everyinfra",
+    "cli",
+    "ai-agent",
+    "claude-code",
+    "cursor",
+    "mcp",
+    "xiaohongshu",
+    "douyin",
+    "pinduoduo",
+    "1688",
+    "tiktok",
+    "youtube-transcript",
+    "reddit",
+    "amazon",
+    "coupang",
+    "wildberries",
+    "baidu-maps",
+    "tripadvisor",
+    "jsonl",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.scripts]
+everyinfra = "everyinfra_cli.cli:main"
+ei = "everyinfra_cli.cli:main"
+
+[project.urls]
+Homepage = "https://everyinfra.com/en/docs?utm_source=pypi&utm_medium=cli&utm_campaign=d1-cli-py&arm=b1"
+Documentation = "https://everyinfra.com/en/docs?utm_source=pypi&utm_medium=cli&utm_campaign=d1-cli-py&arm=b1"
+Console = "https://everyinfra.com/app?utm_source=pypi&utm_medium=cli&utm_campaign=d1-cli-py&arm=b1&ui_locales=en"
+Pricing = "https://everyinfra.com/en/pricing?utm_source=pypi&utm_medium=cli&utm_campaign=d1-cli-py&arm=b1"
+InstantKey = "https://everyinfra.com/en/prepaid?ref=d1-payfirst-py-b1"
+AuthGuide = "https://everyinfra.com/auth.md"
+Repository = "https://github.com/everyinfra/everyinfra-cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["everyinfra_cli"]
